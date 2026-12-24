@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to show Claude a visual bug - Anywhere Comment</title>
+<meta name="description" content="A layout bug is hard to describe in words. How to give Claude a screenshot, point at the exact spot and say what you expected instead.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://anywherecomment.app/guides/show-claude-a-visual-bug/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Anywhere Comment">
+<meta property="og:title" content="How to show Claude a visual bug">
+<meta property="og:description" content="A layout bug is hard to describe in words. How to give Claude a screenshot, point at the exact spot and say what you expected instead.">
+<meta property="og:url" content="https://anywherecomment.app/guides/show-claude-a-visual-bug/">
+<meta property="og:image" content="https://anywherecomment.app/images/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Anywhere Comment. Comment on anything on your Mac.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/styles.css?v=b5feda87">
+<script type="module" src="/js/main.js?v=069105e8"></script>
+
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-header wrap">
+<a class="brand" href="/"><svg class="mark" viewBox="0 0 34 34" aria-hidden="true"><path class="mark-shape" d="M4 0H17A17 17 0 0 1 17 34A17 17 0 0 1 0 17V4A4 4 0 0 1 4 0Z"/><path class="mark-plus" d="M11 17H23M17 11V23"/></svg><span>Anywhere Comment</span></a>
+<nav aria-label="Main"><a href="/support/">Support</a><a href="/privacy/">Privacy</a></nav>
+<a class="button button-small" href="/#waiting-list"><span class="if-wide">Join the&nbsp;</span><span>waiting list</span></a>
+</header>
+<main id="content" tabindex="-1">
+<article class="wrap document"><h1>How to show Claude a visual bug</h1><div class="prose">
+<p>“The button looks wrong” gives Claude very little to work with. A screenshot, the exact spot and one sentence about what you expected give it almost everything.</p>
+
+<h2 id="screenshot">1. Take a screenshot that shows the problem</h2>
+<p>Press <kbd>Control</kbd> <kbd>Shift</kbd> <kbd>Command</kbd> <kbd>4</kbd> and drag over the broken part. This copies the picture, so there is no file to clean up.</p>
+<p>Leave some of the page around the bug. Claude can then see what the broken part should line up with. Do not send the whole screen, because small details get lost in a large picture.</p>
+
+<h2 id="give">2. Give it to Claude</h2>
+<ul>
+<li><strong>Claude Code in Terminal:</strong> press <kbd>Control</kbd> <kbd>V</kbd> to paste the picture. You can also drag an image file into the window, or type the path to the file.</li>
+<li><strong>Claude desktop app:</strong> paste the picture into the message, or drag the file in.</li>
+</ul>
+
+<h2 id="say">3. Say four things</h2>
+<ol>
+<li><strong>Where:</strong> the page or screen, and the part of it.</li>
+<li><strong>What you see:</strong> one plain sentence.</li>
+<li><strong>What you expected:</strong> this is the part people leave out.</li>
+<li><strong>When it happens:</strong> the window width, dark mode, a long name, a certain browser.</li>
+</ol>
+<p>For example:</p>
+<p class="say">On the order page, the “Free delivery” label covers the total. It should sit on its own line below. It happens when the window is narrower than 400 pixels.</p>
+
+<h2 id="check">4. Check the fix the same way</h2>
+<p>Take the same screenshot again after the change and compare the two. Then try one width smaller and one larger. Fixes for layout bugs often move the problem to another size.</p>
+
+<h2 id="private">Before you send a picture</h2>
+<p>A picture you give to Claude is sent to Anthropic under your own account. Look for names, keys, messages and customer data in it. Use sample data when you can.</p>
+
+<aside class="next-step" aria-label="About Anywhere Comment">
+<h2>Pin the bug while you are looking at it</h2>
+<p>With Anywhere Comment you pin the bug where you see it. Claude can then find the comment and look at the screenshot, with the exact spot marked. Ask “Fix the bug I pinned on the order page.” You connect Claude Code or the Claude desktop app once, in Settings.</p>
+<a class="button" href="/#waiting-list">Join the waiting list</a>
+</aside>
+
+</div></article>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-grid">
+<div class="footer-about">
+<p>Anywhere Comment is published by Anju Sharma, Rajasthan, India.</p>
+<p>It is not made or endorsed by Apple, Google or Anthropic.</p>
+<p>&copy; 2026 Anju Sharma</p>
+</div>
+<nav aria-label="Guides"><h2>Guides</h2><ul>
+<li><a href="/guides/comment-on-any-mac-app/">Comment on any Mac app</a></li>
+<li><a href="/guides/show-claude-a-visual-bug/">Show Claude a visual bug</a></li>
+<li><a href="/guides/remember-why-you-saved-it/">Remember why you saved it</a></li>
+</ul></nav>
+<nav aria-label="About the app"><h2>The app</h2><ul>
+<li><a href="/support/">Support</a></li>
+<li><a href="/releases/">Release notes</a></li>
+<li><a href="/privacy/">Privacy</a></li>
+<li><a href="/terms/">Terms</a></li>
+
+</ul></nav>
+</div>
+</footer>
+
+</body>
+</html>

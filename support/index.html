@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Support - Anywhere Comment</title>
+<meta name="description" content="How to start with Anywhere Comment, fix the Screen Recording permission, save page links, uninstall the app and reach a person by email.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://anywherecomment.app/support/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Anywhere Comment">
+<meta property="og:title" content="Support">
+<meta property="og:description" content="How to start with Anywhere Comment, fix the Screen Recording permission, save page links, uninstall the app and reach a person by email.">
+<meta property="og:url" content="https://anywherecomment.app/support/">
+<meta property="og:image" content="https://anywherecomment.app/images/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Anywhere Comment. Comment on anything on your Mac.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/styles.css?v=b5feda87">
+<script type="module" src="/js/main.js?v=069105e8"></script>
+
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="site-header wrap">
+<a class="brand" href="/"><svg class="mark" viewBox="0 0 34 34" aria-hidden="true"><path class="mark-shape" d="M4 0H17A17 17 0 0 1 17 34A17 17 0 0 1 0 17V4A4 4 0 0 1 4 0Z"/><path class="mark-plus" d="M11 17H23M17 11V23"/></svg><span>Anywhere Comment</span></a>
+<nav aria-label="Main"><a href="/support/" aria-current="page">Support</a><a href="/privacy/">Privacy</a></nav>
+<a class="button button-small" href="/#waiting-list"><span class="if-wide">Join the&nbsp;</span><span>waiting list</span></a>
+</header>
+<main id="content" tabindex="-1">
+<article class="wrap document"><h1>Support</h1><div class="prose">
+<p>Write to <a href="mailto:support@anywherecomment.app">support@anywherecomment.app</a>. Say which version of macOS you use and what you expected to happen. Please send a screenshot only if nothing private is on it.</p>
+<p>The app is not released yet, so you cannot download it. These answers are here for when it is. <a href="/#waiting-list">Join the waiting list</a> to hear about the release.</p>
+
+<h2 id="start">Pin your first comment</h2>
+<ol>
+<li>Move Anywhere Comment to your Applications folder and open it.</li>
+<li>Allow Screen Recording when the app explains it.</li>
+<li>Press <kbd>Control</kbd> <kbd>Option</kbd> <kbd>N</kbd> in any app. The screen freezes.</li>
+<li>Click the exact spot, type your comment and press <kbd>Return</kbd>.</li>
+<li>Press <kbd>Control</kbd> <kbd>Option</kbd> <kbd>L</kbd> to see all your comments.</li>
+</ol>
+<p>Without a mouse, move the pointer with the arrow keys and press <kbd>Return</kbd> to pin. Hold <kbd>Shift</kbd> to move further. <kbd>Esc</kbd> cancels.</p>
+<p>If another app already uses these keys, choose different ones in Settings, General.</p>
+
+<h2 id="screen-recording">The app keeps asking for Screen Recording</h2>
+<p>macOS counts any screenshot as screen recording, so the app cannot pin without this permission. It takes a screenshot only when you pin, and never records video or sound.</p>
+<ol>
+<li>Open System Settings, then Privacy &amp; Security, then Screen &amp; System Audio Recording.</li>
+<li>Switch on Anywhere Comment.</li>
+<li>Quit the app and open it again. macOS sometimes needs that to finish.</li>
+</ol>
+<p>If the switch is already on and the app still asks, select Anywhere Comment in that list, remove it with the minus button, then open the app and allow it once more.</p>
+
+<h2 id="page-links">The page link is missing</h2>
+<p>Page links are saved from Safari, Chrome, Arc, Brave, Edge, Vivaldi and Opera. Firefox does not share them, so comments in Firefox are saved without a link.</p>
+<p>macOS asks once for each browser, after your first pin in it. If you refused, open System Settings, Privacy &amp; Security, Automation, and switch the browser on under Anywhere Comment. If you chose Not now on the app’s own card, open Settings, Permissions, and choose Ask again.</p>
+
+<h2 id="reminders">A reminder did not appear</h2>
+<p>Reminders need notifications. In the app, open Settings, Permissions, and check that Notifications says Allowed.</p>
+
+<h2 id="claude">Connect Claude</h2>
+<p>The app has to be in the Applications folder. Open Settings, Claude, and choose Connect beside Claude Code or the Claude desktop app. The desktop app then asks you to confirm. In Claude Code, start a new session to use it.</p>
+<p>Whatever Claude reads is sent to Anthropic under your own Claude account.</p>
+
+<h2 id="uninstall">Uninstall the app</h2>
+<ol>
+<li>If you want your comments gone too, open Settings, Your data, and choose Delete all. This moves them to the Trash. You can put them back until you empty it.</li>
+<li>If you connected Claude Code, run this in Terminal:
+<pre tabindex="0"><code>claude mcp remove --scope user anywhere-comment</code></pre></li>
+<li>If you connected the Claude desktop app, remove the Anywhere Comment extension in Claude’s own settings.</li>
+<li>Quit Anywhere Comment.</li>
+<li>Move Anywhere Comment from Applications to the Trash.</li>
+<li>Open System Settings, Privacy &amp; Security, Screen &amp; System Audio Recording, and remove Anywhere Comment from the list.</li>
+</ol>
+<p>Without step 1, your comments stay on your Mac in this folder until you delete it:</p>
+<pre tabindex="0"><code>~/Library/Application Support/AnywhereComment</code></pre>
+
+</div></article>
+</main>
+<footer class="site-footer">
+<div class="wrap footer-grid">
+<div class="footer-about">
+<p>Anywhere Comment is published by Anju Sharma, Rajasthan, India.</p>
+<p>It is not made or endorsed by Apple, Google or Anthropic.</p>
+<p>&copy; 2026 Anju Sharma</p>
+</div>
+<nav aria-label="Guides"><h2>Guides</h2><ul>
+<li><a href="/guides/comment-on-any-mac-app/">Comment on any Mac app</a></li>
+<li><a href="/guides/show-claude-a-visual-bug/">Show Claude a visual bug</a></li>
+<li><a href="/guides/remember-why-you-saved-it/">Remember why you saved it</a></li>
+</ul></nav>
+<nav aria-label="About the app"><h2>The app</h2><ul>
+<li><a href="/support/">Support</a></li>
+<li><a href="/releases/">Release notes</a></li>
+<li><a href="/privacy/">Privacy</a></li>
+<li><a href="/terms/">Terms</a></li>
+
+</ul></nav>
+</div>
+</footer>
+
+</body>
+</html>
