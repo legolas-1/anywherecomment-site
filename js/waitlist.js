@@ -1,5 +1,6 @@
 export const MAX_EMAIL_LENGTH = 254;
-const EMAIL = /^[^\s@<>"(),:;[\]\\]{1,64}@(?:[^\s@<>"(),:;[\]\\.]+\.)+[^\s@<>"(),:;[\]\\.]{2,}$/;
+// The first character is a letter or digit, as in sheet/Code.gs.
+const EMAIL = /^[\p{L}\p{N}_][^\s@<>"(),:;[\]\\]{0,63}@(?:[^\s@<>"(),:;[\]\\.]+\.)+[^\s@<>"(),:;[\]\\.]{2,}$/u;
 const TIMEOUT_MS = 15000;
 
 export const MESSAGES = {
@@ -20,13 +21,8 @@ export function emailProblem(email) {
   return EMAIL.test(email) && !email.includes('..') ? null : 'invalid';
 }
 
-/** The exact body the waiting list accepts: two fields, nothing else. */
-export const waitlistBody = (email) => ({
-  fields: { email: { stringValue: email }, source: { stringValue: 'website' } },
-});
-
 /** Checks and sends one address. Returns the name of the message to show. */
-export async function joinWaitlist({ value, trap = '', endpoint, send = fetch }) {
+export async function joinWaitlist({ value, trap = '', endpoint, send = fetch, isOnline = () => navigator.onLine }) {
   const email = normalizeEmail(value);
   const problem = emailProblem(email);
   if (problem) return problem;
@@ -37,15 +33,14 @@ export async function joinWaitlist({ value, trap = '', endpoint, send = fetch })
   try {
     const response = await send(endpoint, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(waitlistBody(email)),
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // Google's script takes no other type from a page.
+      body: JSON.stringify({ email }),
       credentials: 'omit',
       signal: controller.signal,
     });
-    return response.ok ? 'success' : 'failed';
+    return response.ok && (await response.json()).ok === true ? 'success' : 'failed';
   } catch {
-    // Without our own time limit, fetch throws only when there is no connection.
-    return controller.signal.aborted ? 'failed' : 'offline';
+    return isOnline() ? 'failed' : 'offline';
   } finally {
     clearTimeout(timer);
   }

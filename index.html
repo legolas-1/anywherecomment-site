@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Anywhere Comment: comment on anything on your Mac</title>
 <meta name="description" content="Press a shortcut in any Mac app, click the exact spot and type. Your comment is saved on your Mac with a screenshot, the app and the page link. Free.">
@@ -25,7 +25,7 @@
 <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/styles.css?v=b5feda87">
-<script type="module" src="/js/main.js?v=069105e8"></script>
+<script type="module" src="/js/main.js?v=ab059bf3"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Anywhere Comment","description":"Comment on anything on your Mac.","url":"https://anywherecomment.app/","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS 14 or later","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Anju Sharma"}}</script>
 </head>
 <body>
@@ -40,8 +40,17 @@
 <div class="hero-text">
 <h1>Comment on anything on your Mac.</h1>
 <p class="lead">Press a shortcut in any app, click the exact spot and type. Your comment is saved with a screenshot, so you always know what you meant.</p>
-<div class="action"><a class="button" href="mailto:support@anywherecomment.app?subject=Waiting%20list">Join the waiting list by email</a>
-<p class="action-note">Or write to <a href="mailto:support@anywherecomment.app?subject=Waiting%20list">support@anywherecomment.app</a>. For people aged 18 or older. Your address is used only to write to you about the release, including an early test version. <a href="/privacy/">Privacy</a></p></div>
+<form class="action waitlist" data-waitlist data-endpoint="https://script.google.com/macros/s/AKfycby5VCTfocwuRfU6sJTGfUxcTYDR2UyGQNa66TUA-cw16k2Ff2GKIQTL6PS6MDbB-VFdfQ/exec" novalidate>
+<label for="hero-email">Email address</label>
+<div class="waitlist-row">
+<input id="hero-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="name@example.com" aria-describedby="hero-message" required>
+<button class="button" type="submit">Join the waiting list</button>
+</div>
+<div class="extra-field" aria-hidden="true"><label for="hero-extra">Leave this empty</label><input id="hero-extra" name="leave_empty" type="text" tabindex="-1" autocomplete="off"></div>
+<p class="waitlist-message" id="hero-message" role="status" tabindex="-1"></p>
+<p class="action-note">For people aged 18 or older. Your address is used only to write to you about the release, including an early test version. <a href="/privacy/">Privacy</a></p>
+</form>
+<p class="needs-script">To join the waiting list, write to <a href="mailto:support@anywherecomment.app?subject=Waiting%20list">support@anywherecomment.app</a>.</p>
 </div>
 
 <div class="demo" data-demo>
@@ -224,8 +233,17 @@
 <h2 id="ending-title">Hear when it is ready.</h2>
 <p class="lead">You cannot download it yet. Apple has to approve the app first. Join the waiting list and you will get an email when it is released.</p>
 
-<div class="action"><a class="button" href="mailto:support@anywherecomment.app?subject=Waiting%20list">Join the waiting list by email</a>
-<p class="action-note">Or write to <a href="mailto:support@anywherecomment.app?subject=Waiting%20list">support@anywherecomment.app</a>. For people aged 18 or older. Your address is used only to write to you about the release, including an early test version. <a href="/privacy/">Privacy</a></p></div>
+<form class="action waitlist" data-waitlist data-endpoint="https://script.google.com/macros/s/AKfycby5VCTfocwuRfU6sJTGfUxcTYDR2UyGQNa66TUA-cw16k2Ff2GKIQTL6PS6MDbB-VFdfQ/exec" novalidate>
+<label for="end-email">Email address</label>
+<div class="waitlist-row">
+<input id="end-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="name@example.com" aria-describedby="end-message" required>
+<button class="button" type="submit">Join the waiting list</button>
+</div>
+<div class="extra-field" aria-hidden="true"><label for="end-extra">Leave this empty</label><input id="end-extra" name="leave_empty" type="text" tabindex="-1" autocomplete="off"></div>
+<p class="waitlist-message" id="end-message" role="status" tabindex="-1"></p>
+<p class="action-note">For people aged 18 or older. Your address is used only to write to you about the release, including an early test version. <a href="/privacy/">Privacy</a></p>
+</form>
+<p class="needs-script">To join the waiting list, write to <a href="mailto:support@anywherecomment.app?subject=Waiting%20list">support@anywherecomment.app</a>.</p>
 </section>
 
 </main>
