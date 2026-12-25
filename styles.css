@@ -284,9 +284,28 @@ kbd { display: inline-block; min-width: 1.75rem; padding: 0.1875rem 0.5rem; bord
 
 /* Facts, questions, ending */
 .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2rem clamp(2rem, 5vw, 5rem); align-items: start; }
-.privacy-band { padding-block: clamp(4.5rem, 8vw, 8rem); background: var(--band); color: #fff; text-align: center; }
-.privacy-band .wrap { display: grid; gap: 1.25rem; }
-.privacy-band p { color: #c6c6ca; font-size: var(--size-lead); }
+/* The comments stay on the Mac: a card in the shape of a comment, pinned between two sections and close to both */
+.privacy-note { margin-block-start: calc(clamp(3rem, 6vw, 5rem) - var(--section)); }
+.privacy-note + .asked { padding-block-start: clamp(3rem, 6vw, 5rem); }
+.privacy-card { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2.5rem; padding: 2rem 2.5rem; border-radius: 6px 2.5rem 2.5rem 2.5rem; background: var(--band); color: #fff; }
+.privacy-card h2 { font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.5rem); }
+.privacy-pin { position: absolute; inset: -1rem auto auto -1rem; }
+.privacy-pin .mark { display: block; width: 2.125rem; height: 2.125rem; overflow: visible; }
+.privacy-pin .mark-shape { fill: var(--sample); stroke: var(--page); stroke-width: 2; }
+.privacy-card .mark-plus { fill: none; stroke: #141414; stroke-width: 2.4; stroke-linecap: round; }
+/* The small Mac stands on the card's lower edge; the words leave it room. */
+.privacy-facts { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-inline-end: 13.5rem; color: #c6c6ca; }
+.privacy-mac { position: absolute; inset: auto 3.25rem 0 auto; width: 11rem; }
+.privacy-mac-lid { fill: none; stroke: rgb(255 255 255 / 0.4); stroke-width: 1.5; }
+.privacy-mac-blocks { fill: rgb(255 255 255 / 0.12); }
+.privacy-mac-base { fill: rgb(255 255 255 / 0.4); }
+.privacy-mac .mark-shape { fill: #fff; }
+.privacy-mac .is-sample .mark-shape { fill: var(--sample); }
+/* Narrower, the words take two rows; a shorter Mac stays below the heading. */
+@media (max-width: 52rem) {
+  .privacy-facts { margin-inline-end: 10.5rem; }
+  .privacy-mac { inset-inline-end: 2.5rem; width: 8rem; }
+}
 .asked { padding-block-start: var(--section); }
 .questions details { border-block-start: 1px solid var(--line); }
 .questions details:last-child { border-block-end: 1px solid var(--line); }
@@ -378,6 +397,9 @@ th { font-weight: 600; }
   .order { margin-inline-end: 1rem; }
   .figure-remember .paper { inset: 1.5rem 1rem -1rem; padding: 1.5rem 1.375rem; }
   .paper .ink-card { inset-inline-start: 2rem; width: 15.5rem; }
+  .privacy-card { padding: 1.75rem 1.5rem 1.5rem; border-radius: 5px 1.75rem 1.75rem 1.75rem; }
+  .privacy-facts { flex-direction: column; margin-inline-end: 0; }
+  .privacy-mac { inset-inline-end: 2rem; width: 6.5rem; }
 }
 @media (max-width: 22rem) {
   .site-header { gap: 0.5rem; }
@@ -387,9 +409,12 @@ th { font-weight: 600; }
   .brand { gap: 0.375rem; font-size: 0.8125rem; }
   .cafe-button .ink-card { inset-inline-start: 1.5rem; width: 13rem; }
   .paper .ink-card { inset-inline-start: 0.5rem; width: 14.75rem; }
+  .privacy-mac { width: 4.5rem; }
 }
 @media (forced-colors: active) {
-  .button, .ink, .ink-card, .mac-lid, .consent, .stage, .window { border: 1px solid CanvasText; }
+  .button, .ink, .ink-card, .mac-lid, .consent, .stage, .window, .privacy-card { border: 1px solid CanvasText; }
+  /* Drawn in white for the dark card, which forced colours may turn light. */
+  .privacy-mac { display: none; }
 }
 
 /* The MacBook in the hero. Everything on its screen is measured in cqw, 1% of the screen's width,
