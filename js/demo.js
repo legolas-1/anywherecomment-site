@@ -1,5 +1,5 @@
-import { clamp, placePanel } from './placement.js?v=4c490b52';
-import { startScreens } from './screens.js?v=4c490b52';
+import { clamp, placePanel } from './placement.js?v=bf009a4b';
+import { startScreens } from './screens.js?v=bf009a4b';
 
 const PRESS_MS = 90;
 const TICK_MS = 900;

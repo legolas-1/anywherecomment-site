@@ -94,7 +94,6 @@ main:focus, .consent:focus, .waitlist-message:focus { outline: none; }
 
 .wrap { width: 100%; max-width: calc(80rem + 2 * var(--gutter)); margin-inline: auto; padding-inline: max(var(--gutter), env(safe-area-inset-left)); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.lead { color: var(--quiet); font-size: var(--size-lead); line-height: 1.5; }
 
 /* Header */
 .skip-link { position: absolute; z-index: 10; inset-block-start: -5rem; inset-inline-start: var(--gutter); padding: 0.75rem 1rem; background: var(--text); color: var(--page); }
@@ -142,8 +141,58 @@ main:focus, .consent:focus, .waitlist-message:focus { outline: none; }
 .waitlist[data-outcome="empty"] .waitlist-message, .waitlist[data-outcome="invalid"] .waitlist-message,
 .waitlist[data-outcome="long"] .waitlist-message, .waitlist[data-outcome="offline"] .waitlist-message,
 .waitlist[data-outcome="failed"] .waitlist-message { color: var(--danger); }
-.waitlist[data-outcome="success"] .waitlist-row, .waitlist[data-outcome="success"] > label, .waitlist[data-outcome="success"] .action-note { display: none; }
+.waitlist[data-outcome="success"] .waitlist-row, .waitlist[data-outcome="success"] > label, .waitlist[data-outcome="success"] .action-note,
+.waitlist[data-outcome="success"] .platforms { display: none; }
 .waitlist[data-outcome="success"] .waitlist-message { font-size: var(--size-lead); margin: 0; }
+/* Two download buttons above the field: Mac on the left, Windows on the right */
+.platforms { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-block-end: 2rem; }
+.platform {
+  display: inline-flex; align-items: center; gap: 0.75rem;
+  min-height: 3.5rem; padding: 0.5rem 1.625rem 0.5rem 1.375rem;
+  border: 0; border-radius: 1.75rem; background: var(--text); color: var(--page);
+  font: inherit; text-align: start; cursor: pointer;
+  transition: scale 0.15s ease-out, opacity 0.15s ease-out;
+}
+.platform:active { scale: 0.96; }
+.platform:focus-visible { border-radius: 1.75rem; }
+.platform-logo { flex: none; width: 1.5rem; height: 1.5rem; fill: currentColor; }
+.platform-text { display: grid; gap: 0.125rem; line-height: 1.1; }
+.platform-text small { font-size: 0.75rem; font-weight: 500; opacity: 0.72; }
+.platform-text b { font-size: 1.125rem; font-weight: 600; letter-spacing: -0.01em; }
+
+/* The feather in the field: the logo without its tile, in the tile's orange. quill.js folds it into a paper plane. */
+.quill { display: inline-grid; flex: none; align-self: center; width: 1.75rem; height: 1.75rem; margin-inline: 0.75rem -0.375rem; color: var(--sample); transition: color 0.2s ease-out; }
+.quill svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.quill-shape { fill: currentColor; stroke: currentColor; stroke-linejoin: round; }
+.quill-line { fill: none; stroke: var(--page); stroke-width: 3.5; stroke-linecap: round; }
+.quill[data-state="wrong"] { color: var(--danger); }
+.quill[data-state="gone"] { visibility: hidden; }
+/* The plane in flight is drawn over the whole window by flight.js, so nothing cuts it off. */
+.quill-flight { position: fixed; inset: 0; z-index: 30; width: 100%; height: 100%; pointer-events: none; }
+.quill-flight polygon { stroke-width: 0.6; stroke-linejoin: round; }
+/* On a phone the sample address still has to fit beside the feather. */
+@media (max-width: 26rem) {
+  .quill { width: 1.5rem; height: 1.5rem; margin-inline-start: 0.5rem; }
+  .waitlist .quill + input { padding-inline: 0.75rem 0.25rem; }
+  .waitlist .button { padding-inline: 1rem; }
+}
+@media (max-width: 23rem) {
+  .quill { margin-inline-start: 0.375rem; }
+  .waitlist .quill + input { padding-inline-start: 0.5rem; }
+  .waitlist .button { padding-inline: 0.75rem; font-size: 0.9375rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* The feather leans in while the form has the focus, and waits in the air as a plane while the address is sent. */
+  .quill svg { transition: rotate 0.3s ease-out; }
+  .waitlist:focus-within .quill:not([data-state]) svg { rotate: -10deg; }
+  .quill[data-state="sending"] svg { animation: quill-wait 0.9s ease-in-out infinite alternate; }
+  @keyframes quill-wait { from { translate: 0 1px; } to { translate: 1px -2px; } }
+  /* Wrong: the field and the feather shake no. */
+  .waitlist.is-wrong .waitlist-row { animation: row-no 0.45s ease-out; }
+  .waitlist.is-wrong .quill svg { animation: quill-no 0.5s ease-out; }
+  @keyframes row-no { 15% { translate: -7px; } 35% { translate: 6px; } 55% { translate: -4px; } 75% { translate: 2px; } }
+  @keyframes quill-no { 15% { rotate: -18deg; } 35% { rotate: 14deg; } 55% { rotate: -9deg; } 75% { rotate: 5deg; } }
+}
 .extra-field { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .needs-script { display: none; }
 @media (scripting: none) { .waitlist, .target, .demo-controls { display: none; } .needs-script { display: block; } }
@@ -158,7 +207,6 @@ main:focus, .consent:focus, .waitlist-message:focus { outline: none; }
 .hero { display: grid; gap: clamp(3rem, 6vw, 5rem); padding-block: clamp(3rem, 7vw, 6.5rem) 0; }
 .hero-text { display: grid; justify-items: center; gap: 1.75rem; text-align: center; }
 .hero .mac, .hero .demo-foot { width: 100%; max-width: 66rem; margin-inline: auto; }
-.hero .lead { max-width: 33rem; text-wrap: balance; }
 .headline { font-size: clamp(2.875rem, 1.1rem + 6.2vw, 7rem); font-weight: 700; line-height: 1.04; letter-spacing: -0.05em; }
 .headline-line { white-space: nowrap; }
 .tile { display: inline-block; width: 0.84em; height: 0.84em; margin-inline: 0.05em; vertical-align: -0.12em; }
@@ -363,7 +411,7 @@ th { font-weight: 600; }
 
 @media (hover: hover) {
   .view-switch:hover { color: var(--text); }
-  .button:hover:not(:disabled) { opacity: 0.86; }
+  .button:hover:not(:disabled), .platform:hover { opacity: 0.86; }
   .site-header nav a:hover, .site-footer a:hover, .link-button:hover { color: var(--text); text-decoration: underline; }
   .consent button:hover { background: rgb(255 255 255 / 0.12); }
 }
@@ -446,7 +494,7 @@ th { font-weight: 600; }
   .privacy-mac { width: 4.5rem; }
 }
 @media (forced-colors: active) {
-  .button, .ink, .ink-card, .mac-lid, .consent, .window, .privacy-card, .use { border: 1px solid CanvasText; }
+  .button, .platform, .ink, .ink-card, .mac-lid, .consent, .window, .privacy-card, .use { border: 1px solid CanvasText; }
   /* Drawn in white for the dark card, which forced colours may turn light. */
   .privacy-mac { display: none; }
 }

@@ -1,3 +1,5 @@
+import { startQuill } from './quill.js?v=bf009a4b';
+
 export const MAX_EMAIL_LENGTH = 254;
 // The first character is a letter or digit, as in sheet/Code.gs.
 const EMAIL = /^[\p{L}\p{N}_][^\s@<>"(),:;[\]\\]{0,63}@(?:[^\s@<>"(),:;[\]\\.]+\.)+[^\s@<>"(),:;[\]\\.]{2,}$/u;
@@ -10,6 +12,7 @@ export const MESSAGES = {
   offline: 'No connection. Check your internet and try again.',
   failed: 'Your address was not saved. Try again, or write to support@anywherecomment.app.',
   success: 'You’re on the list. We’ll email you when it’s ready.',
+  soon: 'Not out yet. Leave your email and we’ll tell you when it’s ready.', // After a press on a download button.
 };
 
 export const normalizeEmail = (value) => value.trim().toLowerCase();
@@ -46,11 +49,11 @@ export async function joinWaitlist({ value, trap = '', endpoint, send = fetch, i
   }
 }
 
-/** Connects one form on the page. */
-export function startWaitlist(form, send) {
+/** Connects one form on the page. `quill` is its feather. */
+export function startWaitlist(form, send, quill = startQuill(form.querySelector('[data-quill]'))) {
   const input = form.elements.namedItem('email');
   const trap = form.elements.namedItem('leave_empty');
-  const button = form.querySelector('button');
+  const button = form.querySelector('button[type="submit"]');
   const message = form.querySelector('[role="status"]');
   const label = button.textContent;
 
@@ -64,8 +67,14 @@ export function startWaitlist(form, send) {
   };
 
   input.addEventListener('input', () => {
-    if (form.dataset.outcome) show('');
+    if (!form.dataset.outcome) return;
+    show('');
+    quill.rest();
   });
+
+  for (const platform of form.querySelectorAll('[data-platform]')) {
+    platform.addEventListener('click', () => show('soon'));
+  }
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -73,7 +82,10 @@ export function startWaitlist(form, send) {
     button.disabled = true;
     input.readOnly = true;
     button.textContent = 'Joining…';
+    if (!emailProblem(normalizeEmail(input.value))) quill.send(); // It folds while the address is on its way.
     const outcome = await joinWaitlist({ value: input.value, trap: trap.value, endpoint: form.dataset.endpoint, send });
+    if (outcome === 'success') await quill.flyAway();
+    else quill.wrong();
     button.disabled = false;
     input.readOnly = false;
     button.textContent = label;
