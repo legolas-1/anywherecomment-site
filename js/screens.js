@@ -1,4 +1,4 @@
-import { createTour, sleep } from './tour.js?v=ec989196';
+import { createTour, sleep } from './tour.js?v=4c490b52';
 
 const ARRIVE_MS = 950;
 const TRAVEL_MS = 1050;

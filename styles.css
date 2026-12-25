@@ -31,7 +31,7 @@
   --spring: linear(0, 0.06, 0.194, 0.351, 0.503, 0.637, 0.746, 0.831, 0.893, 0.938, 0.967, 0.987, 0.998, 1.004, 1.007, 1.008, 1.007, 1.006, 1.005, 1.004, 1.003, 1.002, 1.001, 1.001, 1);
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-view="light"]) {
     --page: #141414;
     --text: #fff;
     --quiet: #c6c6ca;
@@ -48,6 +48,25 @@
     --danger: #ff8080;
   }
 }
+/* The switch in the header. Keep the colours the same as above. */
+:root[data-view="light"] { color-scheme: light; }
+:root[data-view="dark"] {
+  --page: #141414;
+  --text: #fff;
+  --quiet: #c6c6ca;
+  --faint: #a2a2a8;
+  --paper: #232324;
+  --surface: #141414;
+  --surface-line: rgb(255 255 255 / 0.1);
+  --fill: rgb(255 255 255 / 0.16);
+  --line: rgb(255 255 255 / 0.18);
+  --field-line: #7c7c82;
+  --ink-line: rgb(255 255 255 / 0.2);
+  --band: #232324;
+  --sample-soft: #7a4513;
+  --danger: #ff8080;
+}
+:root[data-view="dark"] { color-scheme: dark; }
 
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
@@ -86,6 +105,13 @@ main:focus, .consent:focus, .waitlist-message:focus { outline: none; }
 .site-header nav { display: flex; gap: 1.75rem; }
 .site-header nav a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--quiet); font-size: 0.9375rem; text-decoration: none; }
 .site-header nav a[aria-current] { color: var(--text); text-decoration: underline; }
+
+/* Light or dark: the button shows the view it leads to */
+.view-switch { display: grid; place-items: center; flex: none; width: 2.75rem; height: 2.75rem; margin-inline: -0.75rem; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--quiet); cursor: pointer; }
+.view-switch[hidden] { display: none; }
+.view-switch:focus-visible { border-radius: 50%; outline-offset: -2px; }
+.view-switch svg { grid-area: 1 / 1; width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.view-switch:not([data-shows="moon"]) .moon, .view-switch:not([data-shows="sun"]) .sun { opacity: 0; scale: 0.25; filter: blur(4px); }
 
 /* Buttons and the waiting list */
 .button {
@@ -185,6 +211,7 @@ kbd { display: inline-block; min-width: 1.75rem; padding: 0.1875rem 0.5rem; bord
 .has-saved .note-row { visibility: visible; opacity: 1; }
 
 @media (prefers-reduced-motion: no-preference) {
+  .view-switch svg { transition: opacity 0.3s cubic-bezier(0.2, 0, 0, 1), scale 0.3s cubic-bezier(0.2, 0, 0, 1), filter 0.3s cubic-bezier(0.2, 0, 0, 1); }
   /* The tiles land one after the other, once. */
   .tile { animation: tile-in 0.7s var(--spring) backwards 0.1s; }
   .headline-line:nth-child(2) .tile { animation-delay: 0.22s; }
@@ -314,6 +341,7 @@ th { font-weight: 600; }
 .consent :focus-visible { outline-color: #fff; }
 
 @media (hover: hover) {
+  .view-switch:hover { color: var(--text); }
   .button:hover:not(:disabled) { opacity: 0.86; }
   .site-header nav a:hover, .site-footer a:hover, .link-button:hover { color: var(--text); text-decoration: underline; }
   .consent button:hover { background: rgb(255 255 255 / 0.12); }
@@ -334,7 +362,9 @@ th { font-weight: 600; }
 @media (max-width: 40rem) {
   .headline-line { white-space: normal; }
   .site-header nav { display: none; }
-  .site-header { gap: 1rem; padding-block: 0.75rem; }
+  .site-header { gap: 0.75rem; padding-block: 0.75rem; }
+  .site-header .button-small { padding-inline: 0.875rem; font-size: 0.875rem; }
+  .brand { gap: 0.5rem; font-size: 0.9375rem; }
   .stage, .film video { border-radius: 5px 1.75rem 1.75rem 1.75rem; }
   .use .figure { margin-inline: calc(-0.5 * var(--gutter)); }
   .figure { height: 24rem; }
@@ -351,8 +381,10 @@ th { font-weight: 600; }
 }
 @media (max-width: 22rem) {
   .site-header { gap: 0.5rem; }
-  .site-header .button-small { padding-inline: 0.75rem; font-size: 0.875rem; }
-  .brand { gap: 0.5rem; font-size: 0.9375rem; }
+  .site-header .button-small { padding-inline: 0.5rem; font-size: 0.8125rem; }
+  .brand .mark { width: 1.375rem; height: 1.375rem; }
+  .view-switch { width: 2.25rem; margin-inline: -0.5rem; }
+  .brand { gap: 0.375rem; font-size: 0.8125rem; }
   .cafe-button .ink-card { inset-inline-start: 1.5rem; width: 13rem; }
   .paper .ink-card { inset-inline-start: 0.5rem; width: 14.75rem; }
 }

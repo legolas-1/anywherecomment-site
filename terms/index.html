@@ -8,8 +8,8 @@
 <meta name="description" content="The terms for using the Anywhere Comment app and this website.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" data-theme-color="light">
+<meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)" data-theme-color="dark">
 <link rel="canonical" href="https://anywherecomment.app/terms/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Anywhere Comment">
@@ -24,8 +24,9 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/styles.css?v=e401ca86">
-<script type="module" src="/js/main.js?v=ec989196"></script>
+<script src="/js/early-view.js?v=4c490b52"></script>
+<link rel="stylesheet" href="/styles.css?v=19b6a147">
+<script type="module" src="/js/main.js?v=4c490b52"></script>
 
 </head>
 <body>
@@ -33,6 +34,10 @@
 <header class="site-header wrap">
 <a class="brand" href="/"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="25" fill="#ff9f43"/><g transform="translate(50 50) scale(1.22) translate(-50 -49)"><path fill="#141414" d="M77 17C52 19 33 34 29 60l-6 20a2.6 2.6 0 0 0 5 1.6l5-15c21 3 32-6 36-16l-10 1c8-4 13-9 15-16l-9 1c7-5 11-11 12-19.6Z"/><path fill="none" stroke="#ff9f43" stroke-width="3.5" stroke-linecap="round" d="M33 66C38 52 47 41 60 32"/></g></svg><span>Anywhere Comment</span></a>
 <nav aria-label="Main"><a href="/support/">Support</a></nav>
+<button class="view-switch" type="button" data-view-switch hidden>
+<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2Z"/></svg>
+<svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v1.7M12 19.5v1.7M2.8 12h1.7M19.5 12h1.7M5.5 5.5l1.2 1.2M17.3 17.3l1.2 1.2M18.5 5.5l-1.2 1.2M6.7 17.3l-1.2 1.2"/></svg>
+</button>
 <a class="button button-small" href="/#waiting-list">Join the list</a>
 </header>
 <main id="content" tabindex="-1">
