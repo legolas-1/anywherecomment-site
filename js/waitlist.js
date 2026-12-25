@@ -9,7 +9,7 @@ export const MESSAGES = {
   long: `Use an address with at most ${MAX_EMAIL_LENGTH} characters.`,
   offline: 'No connection. Check your internet and try again.',
   failed: 'Your address was not saved. Try again, or write to support@anywherecomment.app.',
-  success: 'You are on the list. We will write to you about the release.',
+  success: 'You’re on the list. We’ll email you when it’s ready.',
 };
 
 export const normalizeEmail = (value) => value.trim().toLowerCase();
