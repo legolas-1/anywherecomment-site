@@ -25,7 +25,7 @@
 <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script src="/js/early-view.js?v=4c490b52"></script>
-<link rel="stylesheet" href="/styles.css?v=3124e28b">
+<link rel="stylesheet" href="/styles.css?v=bcb21b6f">
 <script type="module" src="/js/main.js?v=4c490b52"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Anywhere Comment","description":"Comment on anything on your Mac.","url":"https://anywherecomment.app/","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS 14 or later","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 </head>
@@ -167,7 +167,7 @@
 <section class="uses wrap" aria-labelledby="uses-title">
 <h2 class="visually-hidden" id="uses-title">What to use it for</h2>
 
-<article class="use">
+<article class="use use-point">
 <div class="use-text"><h3>Point at the exact spot</h3>
 <p>Pin the button, the chart, the sentence. No more “which one?”</p></div>
 <div class="stage figure figure-feedback" role="img" aria-label="A comment that says Make this easier to find, pinned on a small button of a sample web page.">
@@ -177,24 +177,23 @@
 </div>
 </article>
 
-<article class="use">
-<div class="use-text"><h3>Let Claude see the bug</h3>
-<p>Pin it, then tell Claude to fix it. It reads your comment and sees the screenshot. <a href="/guides/show-claude-a-visual-bug/">See how</a></p></div>
-<div class="stage figure figure-claude" role="img" aria-label="On the left, a sample order where a label covers the total, with a pin on it. On the right, Claude is asked to fix the pinned bug, finds the comment and opens the screenshot.">
-<div class="order"><p class="order-title">Your order</p><p><span>Coffee beans</span><span>12.00</span></p><p><span>Filter papers</span><span>4.00</span></p><p class="order-total"><span>Total</span><span>16.00</span></p><i class="order-label">Free delivery</i><em class="pin-static"><svg class="mark" viewBox="0 0 34 34" aria-hidden="true"><path class="mark-shape" d="M4 0H17A17 17 0 0 1 17 34A17 17 0 0 1 0 17V4A4 4 0 0 1 4 0Z"/><path class="mark-plus" d="M11 17H23M17 11V23"/></svg></em></div>
-<div class="chat"><p class="chat-me">Fix the bug I pinned</p>
-<p class="chat-step"><svg viewBox="0 0 13 9"><path d="M0 4.5L4.5 9L13 0"/></svg><span>Found your comment</span></p>
-<blockquote>The label covers the total</blockquote>
-<p class="chat-step"><svg viewBox="0 0 13 9"><path d="M0 4.5L4.5 9L13 0"/></svg><span>Opened the screenshot</span></p>
-<p class="chat-reply">The delivery label sits on top of the total. I will give it its own line.</p></div>
-</div>
-</article>
-
-<article class="use">
+<article class="use use-remember">
 <div class="use-text"><h3>Remember why you saved it</h3>
 <p>Keep the detail and your reason together. Add a reminder and it comes back on time.</p></div>
 <div class="stage figure figure-remember" role="img" aria-label="A sample contract with the renewal date highlighted. A comment pinned on the date says Cancel before it renews, with the tag Remember and a reminder for tomorrow.">
 <div class="paper"><p class="paper-title">Studio lease</p><p>The lease runs for twelve months.</p><div>It <div class="paper-date">renews on 14&nbsp;March<div class="ink-card at-date"><p>Cancel before it renews</p><div class="ink-card-foot"><span>Remember</span><span>Tomorrow, 9:00</span><b class="ink-send"><svg viewBox="0 0 12 12"><path d="M6 11V1.5M1.8 5.7L6 1.5L10.2 5.7"/></svg></b></div></div></div> unless either side gives written notice before that date.</div><div class="paper-lines"><i></i><i></i><i></i><i></i><i></i></div></div>
+</div>
+</article>
+
+<article class="use use-claude">
+<div class="use-text"><h3>Send it straight to Claude</h3>
+<p>Choose Send to Claude when you pin. It gets your words and the screenshot. <a href="/guides/show-claude-a-visual-bug/">See how</a></p></div>
+<div class="stage figure figure-claude" role="img" aria-label="On the left, a sample order where a label covers the total, with a pin on it. On the right, Claude has received the comment with its screenshot and says how it will fix it.">
+<div class="order"><p class="order-title">Your order</p><p><span>Coffee beans</span><span>12.00</span></p><p><span>Filter papers</span><span>4.00</span></p><p class="order-total"><span>Total</span><span>16.00</span></p><i class="order-label">Free delivery</i><em class="pin-static"><svg class="mark" viewBox="0 0 34 34" aria-hidden="true"><path class="mark-shape" d="M4 0H17A17 17 0 0 1 17 34A17 17 0 0 1 0 17V4A4 4 0 0 1 4 0Z"/><path class="mark-plus" d="M11 17H23M17 11V23"/></svg></em></div>
+<div class="chat"><p class="chat-name">Claude</p>
+<p class="chat-me"><i class="chat-shot"></i>The label covers the total</p>
+<p class="chat-step"><svg viewBox="0 0 13 9"><path d="M0 4.5L4.5 9L13 0"/></svg><span>Looked at your screenshot</span></p>
+<p class="chat-reply">The label sits on top of the total. I will give it its own line.</p></div>
 </div>
 </article>
 </section>
