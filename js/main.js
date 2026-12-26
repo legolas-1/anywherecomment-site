@@ -1,7 +1,7 @@
-import { startConsent } from './consent.js?v=bf009a4b';
-import { startDemo } from './demo.js?v=bf009a4b';
-import { startView } from './view.js?v=bf009a4b';
-import { startWaitlist } from './waitlist.js?v=bf009a4b';
+import { startConsent } from './consent.js?v=0ecb71f6';
+import { startDemo } from './demo.js?v=0ecb71f6';
+import { startView } from './view.js?v=0ecb71f6';
+import { startWaitlist } from './waitlist.js?v=0ecb71f6';
 
 startView(document);
 document.querySelectorAll('[data-demo]').forEach(startDemo);

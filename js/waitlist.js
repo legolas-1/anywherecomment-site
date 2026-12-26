@@ -1,4 +1,4 @@
-import { startQuill } from './quill.js?v=bf009a4b';
+import { startQuill } from './quill.js?v=0ecb71f6';
 
 export const MAX_EMAIL_LENGTH = 254;
 // The first character is a letter or digit, as in sheet/Code.gs.

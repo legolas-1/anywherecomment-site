@@ -89,6 +89,7 @@ p { text-wrap: pretty; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 :focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: 4px; }
 [id] { scroll-margin-top: 2rem; }
+main { overflow-x: clip; } /* The invitation on the Mac comes in from outside the window. */
 main:focus, .consent:focus, .waitlist-message:focus { outline: none; }
 ::selection { background: var(--sample); color: #141414; }
 
@@ -412,6 +413,7 @@ th { font-weight: 600; }
 @media (hover: hover) {
   .view-switch:hover { color: var(--text); }
   .button:hover:not(:disabled), .platform:hover { opacity: 0.86; }
+  .try:hover { scale: 1.03; }
   .site-header nav a:hover, .site-footer a:hover, .link-button:hover { color: var(--text); text-decoration: underline; }
   .consent button:hover { background: rgb(255 255 255 / 0.12); }
 }
@@ -494,7 +496,7 @@ th { font-weight: 600; }
   .privacy-mac { width: 4.5rem; }
 }
 @media (forced-colors: active) {
-  .button, .platform, .ink, .ink-card, .mac-lid, .consent, .window, .privacy-card, .use { border: 1px solid CanvasText; }
+  .button, .platform, .try, .coach, .ink, .ink-card, .mac-lid, .consent, .window, .privacy-card, .use { border: 1px solid CanvasText; }
   /* Drawn in white for the dark card, which forced colours may turn light. */
   .privacy-mac { display: none; }
 }
@@ -508,7 +510,7 @@ th { font-weight: 600; }
 .mac-base { position: relative; aspect-ratio: 48 / 1; border-radius: 0.125rem 0.125rem 1.25rem 1.25rem; background: linear-gradient(#d9dbdf, #b4b6bc 45%, #84868d); }
 .mac-base::before { content: ""; position: absolute; inset: 0 0 auto; width: 15%; height: 45%; margin-inline: auto; border-radius: 0 0 0.5rem 0.5rem; background: #92949b; }
 
-.glass, .scenes, .scene, .target { position: absolute; inset: 0; }
+.glass, .desk, .scenes, .scene, .target { position: absolute; inset: 0; }
 .target { width: 100%; padding: 0; border: 0; background: none; cursor: crosshair; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .target:focus-visible { outline-color: #fff; outline-offset: -5px; box-shadow: inset 0 0 0 3px #141414; border-radius: 0.625rem; }
 .demo.has-started[data-state="pointer"] .target:hover, .demo.is-following .target:hover { cursor: none; }
@@ -516,14 +518,20 @@ th { font-weight: 600; }
 .ink[data-state="open"] { translate: var(--shift, 0); }
 .is-touring .ink { pointer-events: none; }
 
-/* One screen beside the other, like the spaces of a Mac */
-.scene { visibility: hidden; transform: translateX(104%); font-size: 1.5cqw; }
-.scene.is-current { visibility: visible; transform: none; }
-.scene.is-past { transform: translateX(-104%); }
+/* One desktop that never moves. Each window has its own layer, and the one in use comes to the front. */
+.desk, .scene { font-size: 1.5cqw; }
+.desk { background: linear-gradient(#a9c6d8, #dfe3e2 42%, #f3d9c1 62%); }
+.scenes { isolation: isolate; }
+.scene.is-current { z-index: 1; }
+.scene:not(.is-current) .menu-bar { visibility: hidden; }
+.scene:not(.is-current) .lights i { background: #c5c8ce; }
 .scene svg { max-width: none; }
 .app, .mac-window { position: absolute; overflow: hidden; background: #fff; }
-.app { inset: 3.2cqw 0 0; display: flex; flex-direction: column; }
-.menu-bar { position: absolute; z-index: 1; inset: 0 0 auto; display: flex; align-items: center; gap: 1.7cqw; height: 3.2cqw; padding-inline: 2cqw; background: #f3f1ef; }
+.app { inset: 3.2cqw 0 0; display: flex; flex-direction: column; border-radius: 1.6cqw; transform-origin: 0 0; }
+.app, .files { box-shadow: 0 0 0 1px rgb(20 40 60 / 0.14), 0 2cqw 5cqw rgb(20 40 60 / 0.3); }
+.browser { translate: 2cqw 1.6cqw; scale: 0.52; }
+.design { translate: 47cqw 15.4cqw; scale: 0.51; }
+.menu-bar { position: absolute; z-index: 1; inset: 0 0 auto; display: flex; align-items: center; gap: 1.7cqw; height: 3.2cqw; padding-inline: 2cqw; background: rgb(255 255 255 / 0.5); }
 .menu-bar em { display: flex; align-items: center; gap: 1.2cqw; margin-inline-start: auto; font-style: normal; font-variant-numeric: tabular-nums; }
 .menu-bar em > svg:not(.feather) { width: 8.4cqw; height: 1.8cqw; }
 .menu-bar .feather { width: 1.8cqw; height: 2cqw; }
@@ -533,10 +541,8 @@ th { font-weight: 600; }
 .lights i:nth-child(3) { background: #28c840; }
 
 /* Desktop */
-[data-scene="Finder"] { background: linear-gradient(#a9c6d8, #dfe3e2 42%, #f3d9c1 62%); }
-[data-scene="Finder"] .menu-bar { background: rgb(255 255 255 / 0.42); }
 .wallpaper { position: absolute; inset: 0; width: 100%; height: 100%; }
-.files { inset: 8cqw auto auto 7cqw; display: flex; width: 60cqw; height: 37cqw; border-radius: 1.5cqw; box-shadow: 0 0 0 1px rgb(20 40 60 / 0.14), 0 2cqw 5cqw rgb(20 40 60 / 0.3); }
+.files { inset: 32.6cqw auto auto 6cqw; display: flex; width: 60cqw; height: 37cqw; border-radius: 1.5cqw; scale: 0.55; transform-origin: 0 0; }
 .files-side { display: grid; align-content: start; gap: 0.4cqw; width: 15cqw; padding: 1.7cqw 1cqw; background: #eceef0; }
 .files-side .lights { margin: 0 0 1.6cqw 0.7cqw; }
 .files-side span { padding: 0.6cqw 0.9cqw; border-radius: 0.7cqw; }
@@ -544,13 +550,13 @@ th { font-weight: 600; }
 .files-main { flex: 1; padding: 1.5cqw 2cqw; }
 .files-title { font-size: 1.8cqw; font-weight: 650; }
 .files-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4cqw 1cqw; margin-block-start: 2.6cqw; }
-.files-grid span, .desktop-files span { display: grid; justify-items: center; gap: 0.7cqw; }
-.files-grid svg, .desktop-files svg { width: 8.6cqw; height: 7.2cqw; }
+.files-grid span { display: grid; justify-items: center; gap: 0.7cqw; }
+.files-grid svg { width: 8.6cqw; height: 7.2cqw; }
 .files-grid b { padding: 0 0.8cqw; border-radius: 0.5cqw; background: #1f6fd6; color: #fff; font-weight: 500; }
-.desktop-files { position: absolute; inset: 7cqw 4cqw auto auto; display: grid; gap: 2.4cqw; color: #17293a; font-weight: 550; }
 .dock { position: absolute; inset: auto 0 1.4cqw; display: flex; gap: 1cqw; width: fit-content; margin-inline: auto; padding: 0.9cqw; border-radius: 2.1cqw; background: rgb(255 255 255 / 0.38); }
-.dock i { display: grid; place-items: center; width: 5cqw; height: 5cqw; border-radius: 1.25cqw; color: #fff; font: 600 2.3cqw / 1 var(--font); }
+.dock i { position: relative; display: grid; place-items: center; width: 5cqw; height: 5cqw; border-radius: 1.25cqw; color: #fff; font: 600 2.3cqw / 1 var(--font); }
 .dock svg { width: 100%; height: 100%; }
+.dock .is-open::after { content: ""; position: absolute; inset: auto 0 -0.65cqw; width: 0.45cqw; height: 0.45cqw; margin-inline: auto; border-radius: 50%; background: #1d1d1f; }
 .dock svg:not(.mark) { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .tile-blue { background: #2f7fd0; }
 .tile-sky { background: #45a9d6; }
@@ -631,17 +637,30 @@ th { font-weight: 600; }
 .tools rect { stroke: none; }
 .tools .on { fill: #fff; stroke: #fff; }
 
-/* Below the Mac: the shortcut, then the visitor's own comment, and the screens */
+/* The invitation, larger than the screen: it hangs over the edge of the Mac */
+.mac { position: relative; }
+.try { position: absolute; z-index: 3; inset: 13% 0 auto auto; display: flex; align-items: center; gap: 1.25rem; padding: 1.25rem 1.5rem; border: 0; border-radius: 1.75rem 1.75rem 1.75rem 6px; background: var(--sample); box-shadow: 0 1.25rem 3rem rgb(0 0 0 / 0.35); color: #141414; font: inherit; line-height: 1.25; text-align: start; white-space: nowrap; cursor: pointer; }
+.try b { display: block; font-size: 1.375rem; font-weight: 650; letter-spacing: -0.01em; }
+.try svg { flex: none; width: 2rem; fill: #141414; stroke: #fff; stroke-width: 1.6; stroke-linejoin: round; }
+.try:focus-visible { border-radius: 1.75rem 1.75rem 1.75rem 6px; }
+.is-yours .try { visibility: hidden; opacity: 0; }
+
+/* After the press: the pointer carries one line, and an orange edge says the screen is the visitor's */
+.coach { position: absolute; inset: 0.1875rem auto auto 2.75rem; padding: 0.375rem 0.875rem; border-radius: 1rem; background: var(--sample); box-shadow: 0 0.25rem 0.75rem rgb(0 0 0 / 0.25); color: #141414; font-size: 0.9375rem; font-weight: 650; line-height: 1.3; white-space: nowrap; pointer-events: none; visibility: hidden; opacity: 0; }
+.coach[data-side="left"] { inset-inline: auto 0.625rem; }
+.is-yours:not(.has-started)[data-state="pointer"] .coach { visibility: visible; opacity: 1; }
+.glass { border-radius: inherit; }
+.glass::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 3px var(--sample); opacity: 0; pointer-events: none; }
+.is-yours .glass::after { opacity: 1; }
+
+/* Below the Mac: the shortcut, then the visitor's own comment, and the pause button */
 .demo-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; width: 90%; min-height: 4.5rem; margin: 1.25rem auto 0; }
 .shelf { flex: 1; display: grid; align-items: center; min-width: 0; }
 .shelf > * { grid-area: 1 / 1; }
 .shelf .shelf-hint { text-align: start; }
 .shelf .note-row { padding: 0; margin: 0; background: none; }
-.demo-controls { display: flex; align-items: center; margin-inline-end: -0.625rem; }
-.demo-controls button { display: grid; place-items: center; width: 1.75rem; height: 2.75rem; padding: 0; border: 0; background: none; color: var(--text); cursor: pointer; }
-.demo-controls [data-go]::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 0.25rem; background: var(--field-line); }
-.demo-controls [aria-current]::before { width: 1.25rem; background: var(--text); }
-.demo-controls .tour-toggle { width: 2.5rem; }
+.demo-controls { margin-inline-end: -0.8125rem; }
+.tour-toggle { display: grid; place-items: center; width: 2.5rem; height: 2.75rem; padding: 0; border: 0; background: none; color: var(--text); cursor: pointer; }
 .tour-toggle svg { width: 0.875rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .tour-toggle .for-play { fill: currentColor; stroke-width: 1.2; }
 .tour-toggle .for-play, .is-paused .for-pause { display: none; }
@@ -653,16 +672,25 @@ th { font-weight: 600; }
   .mac-lid { border-radius: 0.75rem 0.75rem 0 0; }
   .mac-screen { border-radius: 0.375rem 0.375rem 0.125rem 0.125rem; }
   .ink .ink-body { padding: 0.75rem 0.5rem 0.5rem 0.875rem; }
-  .demo-foot { width: 100%; flex-direction: column; align-items: stretch; gap: 0.25rem; }
+  .try { inset: -1rem 0 auto auto; gap: 0.75rem; padding: 0.75rem 1rem; }
+  .try b { font-size: 1.0625rem; }
+  .try svg { width: 1.5rem; }
+  .try-detail { display: none; }
+  .demo-foot { width: 100%; gap: 0.5rem; }
   .shelf { min-height: 3.5rem; }
-  .demo-controls { justify-content: center; margin: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .scene { transition: transform 0.85s cubic-bezier(0.32, 0.72, 0, 1), visibility 0s 0.85s; }
-  .scene.is-current { transition-delay: 0s; }
   .is-touring .ink-anchor { transition: transform 0.95s cubic-bezier(0.45, 0, 0.15, 1); }
   .shelf-hint { transition: opacity 0.15s ease-out; }
-  .demo-controls [data-go]::before { transition: width 0.25s ease-out; }
+  /* The invitation comes in from the right once the Mac is in view, and moves a little now and then. */
+  .try { opacity: 0; transition: opacity 0.2s ease-out, visibility 0.2s, scale 0.15s ease-out; }
+  .is-seen:not(.is-yours) .try { opacity: 1; animation: try-in 0.8s var(--spring) backwards 1.2s, try-nudge 7s ease-in-out 5s infinite; }
+  .is-seen.is-paused:not(.is-yours) .try { animation: try-in 0.8s var(--spring) backwards 1.2s; }
+  .demo .try:focus-visible { opacity: 1; animation-delay: 0s, 5s; } /* Never an unseen button under the keyboard. */
+  .try:active { scale: 0.96; }
+  @keyframes try-in { from { opacity: 0; transform: translateX(120%); } }
+  @keyframes try-nudge { 0%, 10%, 100% { translate: 0; } 2% { translate: -10px; } 4% { translate: 0; } 6% { translate: -6px; } 8% { translate: 0; } }
+  .coach { transition: opacity 0.2s ease-out; }
+  .glass::after { transition: opacity 0.3s ease-out; }
 }
-@media (forced-colors: active) { .demo-controls [data-go]::before { background: ButtonText; forced-color-adjust: none; } }
-@media (scripting: none) { .ink-anchor, .shelf-hint .for-mouse, .shelf-hint .for-touch { display: none; } }
+@media (scripting: none) { .ink-anchor, .try { display: none; } }

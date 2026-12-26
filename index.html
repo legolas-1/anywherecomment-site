@@ -24,9 +24,9 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script src="/js/early-view.js?v=bf009a4b"></script>
-<link rel="stylesheet" href="/styles.css?v=7335826d">
-<script type="module" src="/js/main.js?v=bf009a4b"></script>
+<script src="/js/early-view.js?v=0ecb71f6"></script>
+<link rel="stylesheet" href="/styles.css?v=6228a362">
+<script type="module" src="/js/main.js?v=0ecb71f6"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Anywhere Comment","description":"Comment on anything on your Mac.","url":"https://anywherecomment.app/","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS 14 or later","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 </head>
 <body>
@@ -69,22 +69,15 @@
 <symbol id="status" viewBox="0 0 64 14"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M2 3.5h18a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-1.5 1.5H2A1.5 1.5 0 0 1 .7 9V5A1.5 1.5 0 0 1 2 3.5z"/><path fill="currentColor" d="M2.5 5.3h12v3.4h-12zM23 5.7h1.5v2.6H23z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M34 5.5c4.5-3.8 11.5-3.8 16 0M37 8.3c3-2.4 7-2.4 10 0"/><circle cx="42" cy="11.3" r="1.3" fill="currentColor"/></symbol>
 </svg>
 <div class="mac">
+<button class="try" type="button" data-part="try"><span><b>Try it on this Mac</b><span class="try-detail">It’s a demo. Nothing is saved.</span></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.5l12 7-5.4 1.3L8 16z"/></svg></button>
 <div class="mac-lid"><div class="mac-screen" data-part="screen">
 <div class="glass">
-<div class="scenes" aria-hidden="true">
-
-<div class="scene is-current" data-scene="Finder" data-say="Send this to the team on Friday">
+<div class="desk" data-part="desk" aria-hidden="true">
 <svg class="wallpaper" viewBox="0 0 160 100" preserveAspectRatio="none"><path fill="#7fa2ba" d="M0 58C22 46 40 50 62 57s48-16 98-9v52H0z"/><path fill="#567f9c" d="M0 72c30-14 52-8 78 0s52-9 82-4v32H0z"/><path fill="#34597a" d="M0 86c34-10 60-7 92-1s46-4 68-3v18H0z"/></svg>
-<div class="menu-bar"><b>Finder</b><span>File</span><span>Edit</span><span>View</span><span>Go</span><em><svg class="feather"><use href="#feather"/></svg><svg><use href="#status"/></svg>Thu 9:41</em></div>
-<div class="mac-window files">
-<div class="files-side"><div class="lights"><i></i><i></i><i></i></div><span>Recents</span><span class="is-on">Launch</span><span>Documents</span><span>Pictures</span></div>
-<div class="files-main"><p class="files-title">Launch</p><div class="files-grid">
-<span><svg><use href="#folder"/></svg>Photos</span><span><svg><use href="#folder"/></svg>Drafts</span><span><svg><use href="#picture"/></svg>Poster.png</span>
-<span><svg><use href="#sheet"/></svg>Budget</span><span data-mark="70 40"><svg><use href="#sheet"/></svg><b>Plan.pdf</b></span><span><svg><use href="#picture"/></svg>Map.png</span></div></div>
-</div>
-<div class="desktop-files"><span><svg><use href="#folder"/></svg>Invoices</span><span><svg><use href="#sheet"/></svg>Ideas</span></div>
 <div class="dock">
-<i class="tile-blue"><svg viewBox="0 0 24 24"><path d="M5 8h5l2 2h7v7H5z"/></svg></i>
+<i class="tile-blue is-open"><svg viewBox="0 0 24 24"><path d="M5 8h5l2 2h7v7H5z"/></svg></i>
+<i class="tile-red is-open"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M5 12h14M12 5c3 2 3 12 0 14M12 5c-3 2-3 12 0 14"/></svg></i>
+<i class="tile-black is-open"><svg viewBox="0 0 24 24"><path d="M7 17l1-4 7-7 3 3-7 7z"/></svg></i>
 <i class="tile-sky"><svg viewBox="0 0 24 24"><path d="M5 7.5h14v9H5zM5 8l7 5 7-5"/></svg></i>
 <i class="tile-white">24</i>
 <i class="tile-yellow"><svg viewBox="0 0 24 24"><path d="M6 9h12M6 12.5h12M6 16h7"/></svg></i>
@@ -94,10 +87,21 @@
 <i class="tile-logo"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="25" fill="#ff9f43"/><g transform="translate(50 50) scale(1.22) translate(-50 -49)"><path fill="#141414" d="M77 17C52 19 33 34 29 60l-6 20a2.6 2.6 0 0 0 5 1.6l5-15c21 3 32-6 36-16l-10 1c8-4 13-9 15-16l-9 1c7-5 11-11 12-19.6Z"/><path fill="none" stroke="#ff9f43" stroke-width="3.5" stroke-linecap="round" d="M33 66C38 52 47 41 60 32"/></g></svg></i>
 </div>
 </div>
+<div class="scenes" data-part="scenes" aria-hidden="true">
+
+<div class="scene is-current" data-scene="Finder" data-say="Send this to the team on Friday">
+<div class="menu-bar"><b>Finder</b><span>File</span><span>Edit</span><span>View</span><span>Go</span><em><svg class="feather"><use href="#feather"/></svg><svg><use href="#status"/></svg>Thu 9:41</em></div>
+<div class="mac-window files" data-window>
+<div class="files-side"><div class="lights"><i></i><i></i><i></i></div><span>Recents</span><span class="is-on">Launch</span><span>Documents</span><span>Pictures</span></div>
+<div class="files-main"><p class="files-title">Launch</p><div class="files-grid">
+<span><svg><use href="#folder"/></svg>Photos</span><span><svg><use href="#folder"/></svg>Drafts</span><span><svg><use href="#picture"/></svg>Poster.png</span>
+<span><svg><use href="#sheet"/></svg>Budget</span><span data-mark="70 40"><svg><use href="#sheet"/></svg><b>Plan.pdf</b></span><span><svg><use href="#picture"/></svg>Map.png</span></div></div>
+</div>
+</div>
 
 <div class="scene" data-scene="Chrome" data-say="Use this chart style">
-<div class="menu-bar"><b>Chrome</b><span>File</span><span>Edit</span><span>View</span><span>Tab</span><em><svg class="feather"><use href="#feather"/></svg><svg><use href="#status"/></svg>Thu 9:42</em></div>
-<div class="app browser">
+<div class="menu-bar"><b>Chrome</b><span>File</span><span>Edit</span><span>View</span><span>Tab</span><em><svg class="feather"><use href="#feather"/></svg><svg><use href="#status"/></svg>Thu 9:41</em></div>
+<div class="app browser" data-window>
 <div class="tabs"><div class="lights"><i></i><i></i><i></i></div><span class="tab is-on">Rain this week<s></s></span><span class="tab">Harbour Café<s></s></span><svg class="plus" viewBox="0 0 12 12"><path d="M6 1.5v9M1.5 6h9"/></svg></div>
 <div class="address"><svg viewBox="0 0 72 16"><path d="M13 8H4M8 4L4 8l4 4M29 8h9M34 4l4 4-4 4M62.5 5.5A5 5 0 1 0 63.5 10M63 2.5v3.5h-3.5"/></svg><span>weather.example/week</span><i class="person"></i><i class="more"></i></div>
 <div class="site">
@@ -109,8 +113,8 @@
 </div>
 
 <div class="scene" data-scene="Figma" data-say="Make this button bigger">
-<div class="menu-bar"><b>Figma</b><span>File</span><span>Edit</span><span>View</span><span>Object</span><em><svg class="feather"><use href="#feather"/></svg><svg><use href="#status"/></svg>Thu 9:43</em></div>
-<div class="app design">
+<div class="menu-bar"><b>Figma</b><span>File</span><span>Edit</span><span>View</span><span>Object</span><em><svg class="feather"><use href="#feather"/></svg><svg><use href="#status"/></svg>Thu 9:41</em></div>
+<div class="app design" data-window>
 <div class="tabs"><div class="lights"><i></i><i></i><i></i></div><span class="tab is-on">Booking app<s></s></span><svg class="plus" viewBox="0 0 12 12"><path d="M6 1.5v9M1.5 6h9"/></svg></div>
 <div class="design-body">
 <div class="panel layers"><p>Booking app</p><small>Pages</small><span>Screens</span><small>Layers</small><span># Home</span><span class="is-in">T Name</span><span class="is-in">T Hours</span><span class="is-in is-on">▢ Button</span><span class="is-in">▢ Photo</span><span># Details</span></div>
@@ -127,6 +131,7 @@
 <button class="target" data-part="target" type="button" aria-label="Pin a comment on the sample screen" aria-describedby="demo-keys"></button>
 <p class="visually-hidden" id="demo-keys">Move the pointer with the arrow keys, press Return to pin, and Escape to cancel. Nothing is stored.</p>
 <div class="ink-anchor">
+<span class="coach" data-part="coach" aria-hidden="true"><span class="for-mouse">Click anything</span><span class="for-touch">Tap anything</span></span>
 <form class="ink" data-part="ink" data-state="pointer" novalidate>
 <svg class="ink-plus" viewBox="0 0 10 10" aria-hidden="true"><path d="M0 5H10M5 0V10"/></svg>
 <svg class="ink-tick" viewBox="0 0 13 9" aria-hidden="true"><path pathLength="1" d="M0 4.5L4.5 9L13 0"/></svg>
@@ -144,11 +149,10 @@
 </div>
 <div class="demo-foot">
 <div class="shelf">
-<p class="shelf-hint"><span class="keys"><kbd>Control</kbd><kbd>Option</kbd><kbd>N</kbd></span> works in every app. <span class="for-mouse">Click the screen to try it.</span><span class="for-touch">Tap the screen to try it.</span></p>
+<p class="shelf-hint"><span class="keys"><kbd>Control</kbd><kbd>Option</kbd><kbd>N</kbd></span> works in every app.</p>
 <div class="note-row" data-part="row"><div class="thumb" data-part="thumb" aria-hidden="true"></div><div><p class="note-title" data-part="comment"></p><p class="note-detail"><span data-part="where"></span>, just now</p></div></div>
 </div>
-<div class="demo-controls" role="group" aria-label="Sample screens">
-<button type="button" data-go="0" aria-label="Desktop" aria-current="true"></button><button type="button" data-go="1" aria-label="Chrome"></button><button type="button" data-go="2" aria-label="Figma"></button>
+<div class="demo-controls">
 <button class="tour-toggle" type="button" data-part="toggle" aria-label="Pause"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="for-pause" d="M3.5 2v8M8.5 2v8"/><path class="for-play" d="M3.5 1.8v8.4L10 6z"/></svg></button>
 </div>
 </div>

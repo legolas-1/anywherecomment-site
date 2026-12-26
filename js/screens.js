@@ -1,4 +1,5 @@
-import { createTour, sleep } from './tour.js?v=bf009a4b';
+import { windowAt } from './placement.js?v=0ecb71f6';
+import { createTour, sleep } from './tour.js?v=0ecb71f6';
 
 const ARRIVE_MS = 950;
 const TRAVEL_MS = 1050;
@@ -11,32 +12,46 @@ const RESUME_MS = 1200;
 const VISIBLE_SHARE = 0.35;
 
 /**
- * The screens of the sample Mac: which one shows, and the tour that pins a comment on each.
+ * The three windows of the sample Mac, all open at once: which one is in front, and the tour that pins a comment on each.
  * `pen` is the pointer of the demo: moveTo(spot), open(), write(text), save() and rest().
  */
 export function startScreens(root, pen) {
   const scenes = [...root.querySelectorAll('[data-scene]')];
-  const buttons = [...root.querySelectorAll('[data-go]')];
+  const windows = scenes.map((scene) => scene.querySelector('[data-window]'));
   const toggle = root.querySelector('[data-part="toggle"]');
   const target = root.querySelector('[data-part="target"]');
   let current = 0;
+  let front = scenes.length;
   let isPlaying = false;
   let resumeTimer = 0;
 
-  const show = (next, { fromLeft = false } = {}) => {
+  /** Brings a window to the front. The others keep their order behind it. */
+  const show = (next) => {
     if (next === current) return;
-    slide(scenes[current], scenes[next], fromLeft);
+    scenes[current].classList.remove('is-current');
+    scenes[next].classList.add('is-current');
+    front += 1;
+    scenes[next].style.zIndex = String(front);
     current = next;
-    buttons.forEach((button, index) => {
-      if (index === next) button.setAttribute('aria-current', 'true');
-      else button.removeAttribute('aria-current');
+  };
+
+  /** Brings the window under a spot to the front, or the Finder for the bare desktop. The menu bar belongs to the app in front. */
+  const showAt = (spot) => {
+    const { left, top, width, height } = target.getBoundingClientRect();
+    const point = { x: left + spot.x * width, y: top + spot.y * height };
+    if (point.y <= scenes[current].querySelector('.menu-bar').getBoundingClientRect().bottom) return;
+    const boxes = windows.map((el, index) => {
+      const box = el.getBoundingClientRect();
+      return { left: box.left, top: box.top, right: box.right, bottom: box.bottom, order: Number(scenes[index].style.zIndex) };
     });
+    show(Math.max(0, windowAt(point, boxes)));
   };
 
   const play = async (index, signal) => {
     const scene = scenes[index];
     isPlaying = true;
     root.classList.add('is-touring');
+    show(index); // The visitor may have brought another window to the front.
     clearPins(scene);
     await sleep(ARRIVE_MS, signal);
     pen.moveTo(markedSpot(scene));
@@ -71,17 +86,8 @@ export function startScreens(root, pen) {
 
   toggle.addEventListener('click', () => {
     pen.rest();
-    root.classList.remove('has-saved');
+    root.classList.remove('has-saved', 'has-started', 'is-yours');
     setPaused(!tour.isHeldBy('person'));
-  });
-  buttons.forEach((button, index) => {
-    button.addEventListener('click', () => {
-      setPaused(true);
-      if (index === current) return; // Keeps a comment that is being written.
-      pen.rest();
-      show(index, { fromLeft: index < current });
-      tour.goTo(index);
-    });
   });
   // The visitor's own pointer takes over while it is on the screen.
   target.addEventListener('pointermove', (event) => {
@@ -101,31 +107,23 @@ export function startScreens(root, pen) {
   target.addEventListener('blur', () => tour.release('keyboard'));
   new IntersectionObserver(
     (entries) => {
-      if (entries.at(-1).intersectionRatio >= VISIBLE_SHARE) tour.release('offscreen');
-      else tour.hold('offscreen');
+      if (entries.at(-1).intersectionRatio >= VISIBLE_SHARE) {
+        root.classList.add('is-seen');
+        tour.release('offscreen');
+      } else tour.hold('offscreen');
     },
     { threshold: [0, VISIBLE_SHARE] },
   ).observe(root);
 
+  scenes.forEach((scene, index) => { scene.style.zIndex = String(index === current ? scenes.length : index); });
   setPaused(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   return {
     scene: () => scenes[current],
+    showAt,
     isPlaying: () => isPlaying,
     /** The visitor pinned something, so the screen stays until they press Play. */
     stay: () => setPaused(true),
   };
-}
-
-/** Moves one screen out and the next one in, always starting the next one just outside the edge. */
-function slide(from, to, fromLeft) {
-  to.style.transition = 'none';
-  to.classList.toggle('is-past', fromLeft);
-  void to.offsetWidth; // Applies the start position before the movement begins.
-  to.style.transition = '';
-  from.classList.toggle('is-past', !fromLeft);
-  from.classList.remove('is-current');
-  to.classList.remove('is-past');
-  to.classList.add('is-current');
 }
 
 const clearPins = (scene) => scene.querySelectorAll('.pin').forEach((pin) => pin.remove());

@@ -1,6 +1,6 @@
 // The feather in the waiting-list field. It folds into a paper plane when an address is sent,
 // flies off the screen once the address is saved, and shakes when something is wrong.
-import { launchPlane } from './flight.js?v=bf009a4b';
+import { launchPlane } from './flight.js?v=0ecb71f6';
 
 const lerp = (from, to, t) => from + (to - from) * t;
 const between = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t)];

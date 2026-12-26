@@ -1,5 +1,5 @@
-import { clamp, placePanel } from './placement.js?v=bf009a4b';
-import { startScreens } from './screens.js?v=bf009a4b';
+import { clamp, coachSide, placePanel } from './placement.js?v=0ecb71f6';
+import { startScreens } from './screens.js?v=0ecb71f6';
 
 const PRESS_MS = 90;
 const TICK_MS = 900;
@@ -8,13 +8,15 @@ const LARGE_STEP = 48;
 const MAX_PINS = 6;
 const THUMB_SCALE = 0.42;
 const REST = { x: 0.5, y: 0.62 };
+const HANDOVER = { x: 0.3, y: 0.5 }; // Left of the middle, so “Tap anything” fits beside it on a phone.
 const ARROWS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
 
 /** The sample Mac in the hero: pick a spot, type, save. Nothing is stored or sent. */
 export function startDemo(root) {
   const part = (name) => root.querySelector(`[data-part="${name}"]`);
-  const [screen, target, ink, body, text, app, row, status] =
-    ['screen', 'target', 'ink', 'body', 'text', 'app', 'row', 'status'].map(part);
+  const [screen, target, ink, body, text, app, row, status, invite, coach] =
+    ['screen', 'target', 'ink', 'body', 'text', 'app', 'row', 'status', 'try', 'coach'].map(part);
+  const layers = ['desk', 'scenes'].map(part);
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
   let spot = null; // Share of the window's width and height, so it survives resizing.
   let timer = 0;
@@ -31,6 +33,7 @@ export function startDemo(root) {
   const moveTo = (next) => {
     spot = { x: clamp(next.x, 0, 1), y: clamp(next.y, 0, 1) };
     const { left, top, width, height } = box();
+    coach.dataset.side = coachSide({ x: left + spot.x * width, label: coach.offsetWidth, width: screen.clientWidth });
     ink.parentElement.style.setProperty('--x', `${left + spot.x * width}px`);
     ink.parentElement.style.setProperty('--y', `${top + spot.y * height}px`);
   };
@@ -72,13 +75,23 @@ export function startDemo(root) {
 
   /** Opens the box for the visitor. Focus at once: phones show the keyboard only while the tap is being handled. */
   const openForVisitor = () => {
-    root.classList.add('has-started');
+    root.classList.add('is-yours', 'has-started');
+    screens.showAt(spot);
     open();
     text.focus({ preventScroll: true });
   };
 
   /** Back to the sample screen. The focus ring shows only when the keyboard opened the box. */
   const leaveBox = () => target.focus({ preventScroll: true, focusVisible: isKeyboard });
+
+  /** “Try it”: the tour stops and the pointer is the visitor's. */
+  const handOver = (event) => {
+    screens.stay();
+    rest();
+    root.classList.add('is-yours');
+    moveTo(HANDOVER);
+    target.focus({ preventScroll: true, focusVisible: event.detail === 0 });
+  };
 
   const cancel = () => {
     text.value = '';
@@ -93,7 +106,7 @@ export function startDemo(root) {
       return;
     }
     addPin(screens.scene(), spot);
-    showRow(row, screens.scene(), spot, comment);
+    showRow({ row, layers, spot, comment, where: screens.scene().dataset.scene });
     root.classList.add('has-saved');
     text.value = '';
     status.textContent = '';
@@ -104,6 +117,7 @@ export function startDemo(root) {
     setTimeout(() => { status.textContent = `Saved: ${comment}. This is a demo, so nothing is stored.`; }, TICK_MS);
   };
 
+  invite.addEventListener('click', handOver);
   target.addEventListener('pointermove', (event) => {
     if (event.pointerType === 'mouse' && ink.dataset.state === 'pointer') moveTo(fromPointer(event));
   });
@@ -179,21 +193,20 @@ function addPin(scene, spot) {
 }
 
 /** The saved comment, with a small picture of the spot like the app's list. */
-function showRow(row, scene, spot, comment) {
+function showRow({ row, layers, spot, comment, where }) {
   const part = (name) => row.querySelector(`[data-part="${name}"]`);
   const frame = part('thumb');
   const picture = document.createElement('div'); // Its own screen, so the copy keeps its proportions.
   picture.className = 'mac-screen';
-  const [width, height] = [scene.offsetWidth, scene.offsetHeight];
+  const { offsetWidth: width, offsetHeight: height } = layers[0];
   const slide = (size, share, view) => clamp(view / 2 - share * size * THUMB_SCALE, view - size * THUMB_SCALE, 0);
   picture.style.width = `${width}px`;
   picture.style.height = `${height}px`;
   picture.style.transform = `translate(${slide(width, spot.x, frame.clientWidth)}px, ${slide(height, spot.y, frame.clientHeight)}px) scale(${THUMB_SCALE})`;
-  const copy = scene.cloneNode(true);
-  copy.querySelectorAll('.pin').forEach((pin) => pin.remove());
-  copy.append(createPin(spot));
-  picture.append(copy);
+  picture.append(...layers.map((layer) => layer.cloneNode(true)));
+  picture.querySelectorAll('.pin').forEach((pin) => pin.remove());
+  picture.append(createPin(spot));
   frame.replaceChildren(picture);
   part('comment').textContent = comment;
-  part('where').textContent = scene.dataset.scene;
+  part('where').textContent = where;
 }

@@ -17,7 +17,7 @@ export const sleep = (ms, signal) =>
  * Plays one screen after the other for as long as nothing holds it back.
  * Several things can hold it at the same time: the mouse, the keyboard, scrolling away, the pause button.
  *   play(index, signal)  acts on one screen
- *   show(index)          brings a screen in
+ *   show(index)          brings a screen to the front
  *   onStop()             cleans up at once when a screen is interrupted
  */
 export function createTour({ count, play, show, onStop, holds = [] }) {
@@ -62,11 +62,5 @@ export function createTour({ count, play, show, onStop, holds = [] }) {
       startIfFree();
     },
     isHeldBy: (reason) => reasons.has(reason),
-    goTo(next) {
-      stop();
-      index = next;
-      show(index);
-      startIfFree();
-    },
   };
 }
