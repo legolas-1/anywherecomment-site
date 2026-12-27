@@ -19,6 +19,8 @@ function saveChoice(storage, choice) {
   }
 }
 
+const COOKIE_SECONDS = 425 * 24 * 60 * 60; // 14 months, as the privacy policy says.
+
 /** Loads Google Analytics. Called only after the visitor pressed Allow. */
 export function loadAnalytics(page, id) {
   const view = page.defaultView;
@@ -33,6 +35,8 @@ export function loadAnalytics(page, id) {
     anonymize_ip: true,
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
+    cookie_expires: COOKIE_SECONDS,
+    cookie_update: false,
   });
   const script = page.createElement('script');
   script.async = true;

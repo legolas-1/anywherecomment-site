@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; media-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Release notes - Anywhere Comment</title>
 <meta name="description" content="What each version of Anywhere Comment contains, and the known problems, listed plainly.">
@@ -24,9 +24,9 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script src="/js/early-view.js?v=0ecb71f6"></script>
+<script src="/js/early-view.js?v=12f4d7f7"></script>
 <link rel="stylesheet" href="/styles.css?v=6228a362">
-<script type="module" src="/js/main.js?v=0ecb71f6"></script>
+<script type="module" src="/js/main.js?v=12f4d7f7"></script>
 
 </head>
 <body>
@@ -42,17 +42,20 @@
 </header>
 <main id="content" tabindex="-1">
 <article class="wrap document"><h1>Release notes</h1><div class="prose">
-<h2 id="1-0-0">1.0.0, not released yet</h2>
+<h2 id="1-1-0">1.1.0, not released yet</h2>
 <p>The first version. <a href="/#waiting-list">Join the list</a> and we’ll email you when it’s ready.</p>
 
 
 <h3 id="contains">What it contains</h3>
 <ul>
 <li>Pin a comment in any app with Control-Option-N, also in full-screen apps and on every display.</li>
+<li>Put several pins in one comment: press Command-Return and click the next spot, up to 20.</li>
 <li>Each comment keeps a screenshot with the pin marked, the app, the window title and the page link.</li>
 <li>Add a tag and a reminder.</li>
 <li>See and search all comments with Control-Option-L.</li>
 <li>Pin with the keyboard alone: arrow keys to move, Return to pin.</li>
+<li>Speak a comment instead of typing. Your Mac turns it into text offline, after one 480 MB download. Needs Apple silicon.</li>
+<li>Send a comment straight to Claude, with the screenshot and your words filled in. Needs the Claude app or Claude Code.</li>
 <li>Connect Claude Code or the Claude desktop app, so Claude can search comments, look at a screenshot, change text or a tag, and mark a comment done.</li>
 <li>Export every comment and screenshot as one zip file, or delete them all.</li>
 <li>Light and dark appearance, and a choice between a solid and a glass window.</li>
@@ -75,10 +78,13 @@
 <a href="/support/">Support</a>
 <a href="/privacy/">Privacy</a>
 <a href="/terms/">Terms</a>
-
+<button class="link-button" type="button" data-consent-open hidden>Statistics choice</button>
 </nav>
 </div>
 </footer>
-
+<section class="consent" data-consent data-analytics-id="G-21F3RP83QY" aria-label="Statistics choice" tabindex="-1" hidden>
+<p>May this website count visits with Google Analytics? It loads only if you allow it. <a href="/privacy/">Privacy</a></p>
+<div class="consent-actions"><button type="button" data-consent-choice="allowed">Allow</button><button type="button" data-consent-choice="refused">No thanks</button></div>
+</section>
 </body>
 </html>

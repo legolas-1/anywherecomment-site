@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; img-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; media-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>How to remember why you saved something - Anywhere Comment</title>
 <meta name="description" content="Saved pages and screenshots lose their meaning within days. A small habit that keeps the reason, using tools already on your Mac.">
@@ -24,9 +24,9 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script src="/js/early-view.js?v=0ecb71f6"></script>
+<script src="/js/early-view.js?v=12f4d7f7"></script>
 <link rel="stylesheet" href="/styles.css?v=6228a362">
-<script type="module" src="/js/main.js?v=0ecb71f6"></script>
+<script type="module" src="/js/main.js?v=12f4d7f7"></script>
 
 </head>
 <body>
@@ -82,10 +82,13 @@
 <a href="/support/">Support</a>
 <a href="/privacy/">Privacy</a>
 <a href="/terms/">Terms</a>
-
+<button class="link-button" type="button" data-consent-open hidden>Statistics choice</button>
 </nav>
 </div>
 </footer>
-
+<section class="consent" data-consent data-analytics-id="G-21F3RP83QY" aria-label="Statistics choice" tabindex="-1" hidden>
+<p>May this website count visits with Google Analytics? It loads only if you allow it. <a href="/privacy/">Privacy</a></p>
+<div class="consent-actions"><button type="button" data-consent-choice="allowed">Allow</button><button type="button" data-consent-choice="refused">No thanks</button></div>
+</section>
 </body>
 </html>

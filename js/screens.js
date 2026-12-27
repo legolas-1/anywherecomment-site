@@ -1,5 +1,5 @@
-import { windowAt } from './placement.js?v=0ecb71f6';
-import { createTour, sleep } from './tour.js?v=0ecb71f6';
+import { windowAt } from './placement.js?v=12f4d7f7';
+import { createTour, sleep } from './tour.js?v=12f4d7f7';
 
 const ARRIVE_MS = 950;
 const TRAVEL_MS = 1050;
