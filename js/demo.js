@@ -1,5 +1,5 @@
-import { clamp, coachSide, placePanel } from './placement.js?v=12f4d7f7';
-import { startScreens } from './screens.js?v=12f4d7f7';
+import { clamp, coachSide, placePanel } from './placement.js?v=dca8c9e2';
+import { startScreens } from './screens.js?v=dca8c9e2';
 
 const PRESS_MS = 90;
 const TICK_MS = 900;
