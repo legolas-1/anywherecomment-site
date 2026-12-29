@@ -505,6 +505,8 @@ th { font-weight: 600; }
   .button, .platform, .try-invite, .try-ink, .try-list, .try-detail, .ink-card, .consent, .window, .privacy-card, .use, .install, .install-copy, .install-status:not(:empty), .float { border: 1px solid CanvasText; }
   /* Drawn in white for the dark card, which forced colours may turn light. */
   .privacy-mac { display: none; }
+  /* The glow of the "Try it now" pill is colour only: the plain button stays. */
+  .try-invite::before, .try-invite > i, .try-invite::after { display: none; }
 }
 
 /* The demo on the first screen of the home page. Its looks follow the Mac app: the pin, the comment box, the list of comments.
@@ -518,6 +520,8 @@ th { font-weight: 600; }
   /* A file, not a data address: the site only allows pictures from itself. */
   --try-cursor: url("/images/pin-cursor.svg") 3 3, crosshair;
 }
+/* The angle of the pill's glow. Declared as an angle so that it can be animated. */
+@property --try-turn { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 /* The app's own tag colours */
 [data-colour="later"], [data-tag="later"] { --c: #61a8ff; }
 [data-colour="build"], [data-tag="build"] { --c: #ab8fff; }
@@ -539,8 +543,18 @@ body.is-demo, body.is-demo :not([data-try], [data-try] *, [data-consent], [data-
 /* ───── The invitation, half a second after landing ───── */
 /* The pill sits between the top bar and the heading. The heading keeps at least this far below the bar for it. */
 .hero { padding-block-start: clamp(4.75rem, 7vw, 6.5rem); }
-.try-invite { position: absolute; inset: 6rem auto auto 50%; z-index: 20; display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem 0.5rem 0.5rem; border: 0; border-radius: 1.5rem; background: var(--sample); box-shadow: 0 10px 28px rgb(255 159 67 / 0.4); color: var(--try-ink); translate: -50% -0.75rem; scale: 0.8; opacity: 0; visibility: hidden; transition: translate 0.5s var(--try-pop), scale 0.5s var(--try-pop), opacity 0.2s, visibility 0s 0.2s; }
-.is-invited .try-invite { translate: -50% 0; scale: 1; opacity: 1; visibility: visible; transition-delay: 0s; animation: try-ring 1.8s ease-out 0.6s infinite; }
+.try-invite { position: absolute; inset: 6rem auto auto 50%; z-index: 20; display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem 0.5rem 0.5rem; border: 0; border-radius: 1.5rem; background: var(--sample); color: var(--try-ink); translate: -50% -0.75rem; scale: 0.8; opacity: 0; visibility: hidden; transition: translate 0.5s var(--try-pop), scale 0.5s var(--try-pop), opacity 0.2s, visibility 0s 0.2s; }
+.is-invited .try-invite { translate: -50% 0; scale: 1; opacity: 1; visibility: visible; transition-delay: 0s; }
+/* The pill glows. Three layers lie behind its words, drawn in this order: the app's pin colours, turning slowly
+   and blurred; a light that runs round the edge; and the orange pill itself, which covers the middle of both. */
+.try-invite::before, .try-invite > i, .try-invite::after { position: absolute; z-index: -1; border-radius: inherit; pointer-events: none; }
+.try-invite::before { content: ""; inset: -5px; background: conic-gradient(from var(--try-turn, 0deg), #ff9f43, #ff5d8f, #8b5cf6, #3b82f6, #2dd4bf, #ffd24a, #ff9f43); filter: blur(13px); opacity: 0.95; }
+.try-invite > i { inset: -3px; background: conic-gradient(from var(--try-turn, 0deg), transparent 0 62%, #ffd9ae 78%, #fff 88%, #ffd9ae 94%, transparent 100%); filter: blur(1.5px) drop-shadow(0 0 7px var(--sample)); }
+.try-invite::after { content: ""; inset: 0; background: var(--sample); }
+.is-invited .try-invite::before { animation: try-turn 6s linear infinite, try-swell 3s ease-in-out infinite; }
+.is-invited .try-invite > i { animation: try-turn 2.8s linear infinite; }
+@keyframes try-turn { to { --try-turn: 360deg; } }
+@keyframes try-swell { 50% { transform: scale(1.03, 1.3); opacity: 0.8; } }
 .try-invite svg { width: 1.75rem; height: 1.75rem; fill: var(--try-ink); stroke: var(--try-ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .try-invite svg path:last-child { stroke: #fff; }
 .try-invite span { font-size: 0.875rem; opacity: 0.8; }
@@ -549,19 +563,19 @@ body.is-demo, body.is-demo :not([data-try], [data-try] *, [data-consent], [data-
 /* ───── In the demo: an orange frame, and the app's hint at the top ───── */
 .try-frame { position: fixed; inset: 0; z-index: 40; border: 3px solid var(--sample); border-radius: 0.875rem; pointer-events: none; opacity: 0; scale: 1.02; transition: opacity 0.25s, scale 0.45s var(--try-pop); }
 .is-demo .try-frame { opacity: 1; scale: 1; }
-.try-hint { position: fixed; inset: 0.875rem auto auto 50%; z-index: 46; display: flex; align-items: center; gap: 0.625rem; padding: 0.375rem; border-radius: 1.25rem; background: var(--try-raised); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.12), 0 12px 30px rgb(0 0 0 / 0.28); color: #fff; font-size: 0.8125rem; font-weight: 500; white-space: nowrap; translate: -50% -200%; opacity: 0; visibility: hidden; transition: translate 0.45s var(--try-pop), opacity 0.2s, visibility 0s 0.2s; }
+.try-hint { position: fixed; inset: 0.875rem auto auto 50%; z-index: 46; display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem; border-radius: 1.625rem; background: var(--try-raised); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.12), 0 12px 30px rgb(0 0 0 / 0.28); color: #fff; font-size: 1rem; font-weight: 500; white-space: nowrap; translate: -50% -200%; opacity: 0; visibility: hidden; transition: translate 0.45s var(--try-pop), opacity 0.2s, visibility 0s 0.2s; }
 .is-demo:not(.is-composing) .try-hint { translate: -50% 0; opacity: 1; visibility: visible; transition-delay: 0s; }
 /* The hint and the comment box are dark in both looks: the mark of the keyboard on them is white. */
 .try-ink :focus-visible, .try-hint :focus-visible { outline-color: #fff; }
 .try-hint:focus { outline: 0; }
-.try-hint > b { padding: 0.125rem 0.625rem; border-radius: 1rem; background: var(--sample); color: var(--try-ink); font-weight: 700; }
-.try-hint kbd { margin-inline: 0.5rem 0.125rem; padding: 0.0625rem 0.375rem; border-radius: 5px; background: rgb(255 255 255 / 0.16); color: #fff; font: 600 0.6875rem / 1.5 var(--font); }
+.try-hint > b { padding: 0.1875rem 0.75rem; border-radius: 1rem; background: var(--sample); color: var(--try-ink); font-weight: 700; }
+.try-hint kbd { margin-inline: 0.5rem 0.125rem; padding: 0.0625rem 0.375rem; border-radius: 5px; background: rgb(255 255 255 / 0.16); color: #fff; font: 600 0.8125rem / 1.5 var(--font); }
 .try-hint-next, .is-next .try-hint-first, .try-hint [data-finish] { display: none; }
 .is-next .try-hint-next { display: inline; }
 .is-next .try-hint [data-finish] { display: inline-block; background: var(--sample); }
 /* A finger has no keys, and a narrow window has no room to name them. */
-@media (hover: none), (max-width: 40rem) { .try-keys { display: none; } }
-.try-hint button { padding: 0.1875rem 0.75rem; border: 0; border-radius: 1rem; background: #fff; color: var(--try-ink); font-size: 0.8125rem; font-weight: 650; }
+@media (hover: none), (max-width: 48rem) { .try-keys { display: none; } }
+.try-hint button { padding: 0.3125rem 0.9375rem; border: 0; border-radius: 1rem; background: #fff; color: var(--try-ink); font-size: 1rem; font-weight: 650; }
 
 /* Once a spot is pinned the rest of the page frosts over, clear around the pin. A click on it moves the pin. */
 .try-frost { position: absolute; inset: 0; z-index: 28; background: rgb(0 0 0 / 0.3); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); -webkit-mask-image: radial-gradient(circle at var(--x, 50%) var(--y, 50%), transparent 4rem, #000 15rem); mask-image: radial-gradient(circle at var(--x, 50%) var(--y, 50%), transparent 4rem, #000 15rem); opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0s 0.3s; }
@@ -688,6 +702,10 @@ body.is-demo, body.is-demo :not([data-try], [data-try] *, [data-consent], [data-
   .hero { padding-block-start: 4.5rem; }
   .try-invite { inset-block-start: 5.125rem; }
   .try-invite span { display: none; }
+  /* The banner's words stay big and on one line. The "Demo" label makes room for them: the orange frame says it. */
+  .try-hint { gap: 0.625rem; padding-inline-start: 0.9375rem; }
+  .try-hint > b { display: none; }
+  .try-hint, .try-hint button { font-size: min(1rem, 4.4vw); }
   .try-list { inset: auto 0.5rem max(0.5rem, env(safe-area-inset-bottom)) 0.5rem; flex-direction: row; align-items: center; width: auto; height: var(--try-strip); padding: 0.375rem 0.375rem 0.375rem 0.75rem; translate: 0 calc(100% + 1.5rem); }
   .try-rows { display: flex; flex: 1; overflow-x: auto; overflow-y: hidden; }
   .try-rows:empty { display: none; }
@@ -699,5 +717,5 @@ body.is-demo, body.is-demo :not([data-try], [data-try] *, [data-consent], [data-
 
 @media (prefers-reduced-motion: reduce) {
   /* The demo stands still: nothing slides, grows, pulses or flies. try.js leaves out the flash and the flying screenshot. */
-  [data-try], [data-try] * { animation: none !important; transition: none !important; }
+  [data-try], [data-try] *, [data-try] ::before, [data-try] ::after { animation: none !important; transition: none !important; }
 }
