@@ -661,9 +661,6 @@ body.is-demo, body.is-demo :not([data-try], [data-try] *, [data-consent], [data-
 .try-dot { flex: none; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--c); }
 .try-row-bell { flex: none; width: 0.75rem; fill: var(--sample); stroke: var(--sample); }
 .try-row[data-colour=""] .try-dot, .try-row:not(.has-reminder) .try-row-bell { display: none; }
-/* The sample comments on the left make room for the real ones. */
-.float-1, .float-2, .float-3 { transition: opacity 0.3s; }
-:is(.is-demo, .has-comments) :is(.float-1, .float-2, .float-3) { opacity: 0; }
 
 /* ───── One comment, opened from the list: its screenshot, its words, its tag ───── */
 .try-detail { position: fixed; inset: var(--try-list-top) auto auto calc(1.75rem + var(--try-list-width)); z-index: 45; display: grid; gap: 0.875rem; width: min(34rem, calc(100vw - var(--try-list-width) - 3rem)); padding: 1rem; border-radius: 4px 1.25rem 1.25rem 1.25rem; background: var(--surface); box-shadow: 0 0 0 1px var(--surface-line), 0 24px 60px rgb(0 0 0 / 0.22); color: var(--text); text-align: start; transform-origin: 0 0; animation: try-detail-in 0.35s var(--try-pop); }
