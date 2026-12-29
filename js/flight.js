@@ -1,7 +1,7 @@
 // The paper plane's flight off the screen. The route is the one drawn by hand: a gentle rise,
 // a flat stretch, then a steep climb out of the top right. The plane grows as it comes closer.
 
-import { planeFaces } from './plane.js?v=f779a03c';
+import { planeFaces } from './plane.js?v=72738c19';
 
 /** How many times its first size the plane reaches. */
 export const GROWTH = 10;

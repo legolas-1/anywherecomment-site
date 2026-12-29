@@ -1,6 +1,6 @@
 // The demo's list of saved comments, and one comment opened from it. Each function draws what it is given.
-import { flyShot, makeShot } from './shot.js?v=f779a03c';
-import { TAGS, metaOf, wordsOf } from './try-draft.js?v=f779a03c';
+import { flyShot, makeShot } from './shot.js?v=72738c19';
+import { TAGS, aiWordsOf, metaOf, wordsOf } from './try-draft.js?v=72738c19';
 
 const THUMB = { width: 84, height: 54 };
 const DETAIL_SHARE_OF_WINDOW = 0.45;
@@ -42,15 +42,17 @@ export function landRow({ row, flash, comment, view }) {
   flyShot(comment, view, find('[data-row-shot]', row)).then(arrive, arrive);
 }
 
-/** Writes what can change after saving into the open comment: its small line, tag, reminder and the AI button. */
+/** Writes what can change after saving into the open comment: its small line, tag, reminder, the AI button and its card. */
 export function showDetail(detail, comment) {
+  const ai = aiWordsOf(comment);
   detail.dataset.colour = comment.tag;
   detail.dataset.comment = comment.id;
   detail.classList.toggle('has-reminder', comment.hasReminder);
   find('[data-detail-meta]', detail).textContent = metaOf(comment);
   find('[data-detail-tag]', detail).textContent = TAGS[comment.tag] ?? '';
   find('[data-ai]', detail).disabled = comment.isSentToAI;
-  find('[data-ai-label]', detail).textContent = comment.isSentToAI ? 'Sent to AI' : 'Send to AI';
+  find('[data-ai-label]', detail).textContent = ai.label;
+  find('[data-ai-hint]', detail).textContent = ai.hint;
 }
 
 function textLine(pin, index) {

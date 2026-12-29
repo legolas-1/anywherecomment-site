@@ -1,8 +1,8 @@
-import { startConsent } from './consent.js?v=f779a03c';
-import { startCopy } from './copy.js?v=f779a03c';
-import { startTry } from './try.js?v=f779a03c';
-import { startView } from './view.js?v=f779a03c';
-import { startWaitlist } from './waitlist.js?v=f779a03c';
+import { startConsent } from './consent.js?v=72738c19';
+import { startCopy } from './copy.js?v=72738c19';
+import { startTry } from './try.js?v=72738c19';
+import { startView } from './view.js?v=72738c19';
+import { startWaitlist } from './waitlist.js?v=72738c19';
 
 startView(document);
 document.querySelectorAll('[data-try]').forEach((overlay) => startTry(overlay));

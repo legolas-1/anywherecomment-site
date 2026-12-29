@@ -51,5 +51,14 @@ export function metaOf(comment) {
   return [pinCount, comment.pins[0].where, comment.isSentToAI ? 'Sent to AI' : 'just now'].filter(Boolean).join(' · ');
 }
 
+// The AI button of an opened comment: its words, and what its card says the real app would do.
+const AI_WORDS = {
+  ready: { label: 'Send to AI', hint: 'Connect your favourite AI in the app and it fixes this.' },
+  sent: { label: 'Sent to AI', hint: 'Sent. In the app, your AI picks this up and fixes it.' },
+};
+
+/** @param {{ isSentToAI: boolean }} comment @returns {{ label: string, hint: string }} */
+export const aiWordsOf = (comment) => ({ ...(comment.isSentToAI ? AI_WORDS.sent : AI_WORDS.ready) });
+
 /** The corner of the comment box that lies on the pin. @param {{ opensRight: boolean, opensDown: boolean }} place @returns {string} */
 export const cornerOf = ({ opensRight, opensDown }) => `${opensDown ? 'top' : 'bottom'}-${opensRight ? 'left' : 'right'}`;

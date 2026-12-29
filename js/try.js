@@ -2,11 +2,11 @@
 // the page behaves as a Mac does under the app: a click pins, the app's comment box opens on the spot, saving
 // takes a screenshot, and the comment joins the list on the left, which stays in view while the page scrolls.
 // Nothing is stored or sent.
-import { placePanel } from './placement.js?v=f779a03c';
-import { regionOf, windowNow } from './shot.js?v=f779a03c';
-import { TAGS, cornerOf, hasWords, placeOf, plural, toComment, withLastPin, withPin } from './try-draft.js?v=f779a03c';
-import { isShortcut, stepBackOf } from './try-keys.js?v=f779a03c';
-import { closeDetail, landRow, makeRow, openDetail, selectRow, showDetail, showRow } from './try-list.js?v=f779a03c';
+import { placePanel } from './placement.js?v=72738c19';
+import { regionOf, windowNow } from './shot.js?v=72738c19';
+import { TAGS, cornerOf, hasWords, placeOf, plural, toComment, withLastPin, withPin } from './try-draft.js?v=72738c19';
+import { isShortcut, stepBackOf } from './try-keys.js?v=72738c19';
+import { closeDetail, landRow, makeRow, openDetail, selectRow, showDetail, showRow } from './try-list.js?v=72738c19';
 
 const INVITE_MS = 500;
 const MAX_COMMENTS = 20;
