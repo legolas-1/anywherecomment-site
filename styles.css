@@ -89,7 +89,7 @@ p { text-wrap: pretty; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 :focus-visible { outline: 2px solid var(--text); outline-offset: 3px; border-radius: 4px; }
 [id] { scroll-margin-top: 2rem; }
-main { overflow-x: clip; } /* The invitation on the Mac comes in from outside the window. */
+main { overflow-x: clip; } /* What drifts or hangs over the edge never widens the page. */
 main:focus, .consent:focus, .waitlist-message:focus { outline: none; }
 ::selection { background: var(--sample); color: #141414; }
 
@@ -246,7 +246,7 @@ main:focus, .consent:focus, .waitlist-message:focus { outline: none; }
 }
 .extra-field { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .needs-script { display: none; }
-@media (scripting: none) { .waitlist, .target, .demo-controls { display: none; } .needs-script { display: block; } }
+@media (scripting: none) { .waitlist { display: none; } .needs-script { display: block; } }
 
 /* Stage: the grey surface with one sharp corner that every picture sits on */
 .stage { position: relative; overflow: hidden; }
@@ -258,7 +258,6 @@ main:focus, .consent:focus, .waitlist-message:focus { outline: none; }
 .hero { display: grid; gap: clamp(3rem, 6vw, 5rem); padding-block: clamp(3rem, 7vw, 6.5rem) 0; }
 .hero-text { position: relative; display: grid; justify-items: center; gap: 1.75rem; text-align: center; }
 .hero-text > :not(.floats) { position: relative; }
-.hero .mac, .hero .demo-foot { width: 100%; max-width: 66rem; margin-inline: auto; }
 .headline { font-size: clamp(2.875rem, 1.1rem + 6.2vw, 7rem); font-weight: 700; line-height: 1.04; letter-spacing: -0.05em; }
 .headline-line { white-space: nowrap; }
 .tile { display: inline-block; width: 0.84em; height: 0.84em; margin-inline: 0.05em; vertical-align: -0.12em; }
@@ -268,47 +267,14 @@ main:focus, .consent:focus, .waitlist-message:focus { outline: none; }
 .for-touch { display: none; }
 @media (hover: none) { .for-mouse { display: none; } .for-touch { display: inline; } }
 
-/* Ink: one shape that is the pointer, the comment box and the saved mark */
-.ink-anchor { position: absolute; inset: 0 auto auto 0; width: 0; height: 0; transform: translate(var(--x, 0), var(--y, 0)); }
-.ink { position: absolute; inset: 0 auto auto 0; width: 34px; height: 34px; overflow: hidden; border-radius: 4px 17px 17px 17px; background: var(--ink); box-shadow: 0 0 0 1.5px #fff, 0 4px 10px rgb(0 0 0 / 0.35); color: #fff; pointer-events: none; }
-.ink[data-state="open"] { width: var(--panel-width); height: var(--panel-height); border-radius: 5px 24px 24px 24px; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.16), 0 18px 40px rgb(0 0 0 / 0.35); pointer-events: auto; }
-.ink[data-state="saved"] { width: 38px; height: 38px; border-radius: 5px 19px 19px 19px; }
-.ink[data-state="open"].is-pressed { width: 28px; height: 28px; }
-.ink[data-opens$="left"] { inset-inline: auto 0; }
-.ink[data-opens^="up"] { inset-block: auto 0; }
-.ink[data-opens="down-left"] { border-radius: 24px 5px 24px 24px; }
-.ink[data-opens="up-right"] { border-radius: 24px 24px 24px 5px; }
-.ink[data-opens="up-left"] { border-radius: 24px 24px 5px 24px; }
-.ink-plus, .ink-tick { position: absolute; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
-.ink-plus { inset: 12px auto auto 12px; width: 10px; height: 10px; }
-.ink-tick { inset: 15px auto auto 12.5px; width: 13px; height: 9px; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
-.ink:not([data-state="pointer"]) .ink-plus { opacity: 0; }
-.ink[data-state="saved"] .ink-tick { stroke-dashoffset: 0; opacity: 1; }
-.ink-body { position: absolute; inset: 0 auto auto 0; display: flex; flex-direction: column; width: var(--panel-width); height: var(--panel-height); padding: 1.125rem 0.75rem 0.75rem 1.125rem; opacity: 0; }
-.ink[data-state="open"] .ink-body { opacity: 1; }
-.ink textarea { flex: 1; width: 100%; padding: 0; border: 0; outline: 0; resize: none; background: none; color: #fff; font: 400 1rem / 1.4 var(--font); caret-color: #fff; }
-.ink textarea::placeholder { color: rgb(255 255 255 / 0.62); opacity: 1; }
-.ink-foot, .ink-card-foot { display: flex; align-items: center; gap: 0.875rem; color: rgb(255 255 255 / 0.77); font-size: 0.8125rem; font-weight: 500; white-space: nowrap; }
+/* The round button on the sample comment cards */
+.ink-card-foot { display: flex; align-items: center; gap: 0.875rem; color: rgb(255 255 255 / 0.77); font-size: 0.8125rem; font-weight: 500; white-space: nowrap; }
 .ink-send { flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; margin-inline-start: auto; padding: 0; border: 0; border-radius: 50%; background: #fff; color: #141414; cursor: pointer; position: relative; }
 .ink-send::before { content: ""; position: absolute; inset: -0.375rem; }
 .ink-send:focus-visible { outline-color: #fff; border-radius: 50%; }
 .ink-send svg { width: 0.75rem; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 
-.pin { position: absolute; inset: 0 auto auto 0; width: 18px; height: 18px; border-radius: 3px 9px 9px 9px; background: #141414; box-shadow: 0 0 0 1.5px #fff; pointer-events: none; }
-
-.shelf-hint { color: var(--quiet); font-size: 0.9375rem; text-align: center; }
-.keys { margin-inline-end: 0.25rem; white-space: nowrap; }
 kbd { display: inline-block; min-width: 1.75rem; padding: 0.1875rem 0.5rem; border-radius: 0.4375rem; background: var(--surface); box-shadow: 0 0 0 1px var(--line); color: var(--text); font: 500 0.8125rem / 1.4 var(--font); text-align: center; }
-.keys kbd + kbd { margin-inline-start: 0.25rem; }
-.note-row { display: flex; align-items: center; gap: 0.875rem; width: 100%; max-width: 24rem; margin-inline: auto; padding: 0.5rem; border-radius: 4px 1.125rem 1.125rem 1.125rem; background: var(--surface); visibility: hidden; opacity: 0; }
-.note-row > div:last-child { min-width: 0; }
-.thumb { position: relative; flex: 0 0 5.75rem; height: 3.5rem; overflow: hidden; border-radius: 4px 0.625rem 0.625rem 0.625rem; box-shadow: 0 0 0 1px var(--line); }
-
-.thumb .pin { width: 34px; height: 34px; border-radius: 5px 17px 17px 17px; box-shadow: 0 0 0 3px #fff; }
-.note-title { overflow: hidden; font-size: 0.9375rem; font-weight: 550; text-overflow: ellipsis; white-space: nowrap; }
-.note-detail { color: var(--faint); font-size: 0.8125rem; }
-.has-saved .shelf-hint { visibility: hidden; opacity: 0; }
-.has-saved .note-row { visibility: visible; opacity: 1; }
 
 @media (prefers-reduced-motion: no-preference) {
   .view-switch svg { transition: opacity 0.3s cubic-bezier(0.2, 0, 0, 1), scale 0.3s cubic-bezier(0.2, 0, 0, 1), filter 0.3s cubic-bezier(0.2, 0, 0, 1); }
@@ -318,16 +284,6 @@ kbd { display: inline-block; min-width: 1.75rem; padding: 0.1875rem 0.5rem; bord
   .headline-line:nth-child(3) .tile { animation-delay: 0.34s; }
   @keyframes tile-in { from { opacity: 0; transform: scale(0.5) rotate(-14deg); } }
   html { scroll-behavior: smooth; }
-  .ink { transition: width 0.62s var(--spring), height 0.62s var(--spring), translate 0.62s var(--spring), border-radius 0.42s ease-out, box-shadow 0.2s ease-out; }
-  .ink[data-state="pointer"] { transition-duration: 0.18s; transition-timing-function: ease-out; }
-  .ink.is-pressed { transition-duration: 0.09s; }
-  .ink[data-state="saved"] { transition-duration: 0.36s; }
-  .ink-plus { transition: opacity 0.08s ease-out; }
-  .ink-body { transition: opacity 0.08s ease-out; }
-  .ink[data-state="open"] .ink-body { transition: opacity 0.18s ease-out 0.12s; }
-  .ink[data-state="saved"] .ink-tick { transition: stroke-dashoffset 0.26s ease-out 0.2s, opacity 0s 0.2s; }
-  .note-row { transform: translateY(0.75rem); }
-  .has-saved .note-row { transform: none; transition: opacity 0.25s ease-out 0.3s, transform 0.62s var(--spring) 0.3s; }
 }
 
 /* Video */
@@ -464,7 +420,6 @@ th { font-weight: 600; }
 @media (hover: hover) {
   .view-switch:hover { color: var(--text); }
   .button:hover:not(:disabled), .platform:hover { opacity: 0.86; }
-  .try:hover { scale: 1.03; }
   .site-header nav a:hover, .site-footer a:hover, .link-button:hover { color: var(--text); text-decoration: underline; }
   .consent button:hover { background: rgb(255 255 255 / 0.12); }
   .install-copy:hover { background: rgb(255 255 255 / 0.2); }
@@ -528,7 +483,6 @@ th { font-weight: 600; }
   .figure-feedback { height: 25.5rem; }
   .cafe-photo { height: 5.5rem; }
   .cafe-button .ink-card { inset-inline-start: 3.5rem; width: 13.5rem; min-height: 5.75rem; }
-  .ink-card-foot { gap: 0.625rem; }
   .figure-claude { grid-template-columns: 1fr; height: auto; gap: 1rem; padding: 1.5rem 1rem; }
   .order { margin-inline-end: 1rem; }
   .figure-remember .paper { inset: 1.5rem 1rem -1rem; padding: 1.5rem 1.375rem; }
@@ -548,201 +502,200 @@ th { font-weight: 600; }
   .privacy-mac { width: 4.5rem; }
 }
 @media (forced-colors: active) {
-  .button, .platform, .try, .coach, .ink, .ink-card, .mac-lid, .consent, .window, .privacy-card, .use, .install, .install-copy, .install-status:not(:empty), .float { border: 1px solid CanvasText; }
+  .button, .platform, .try-invite, .try-ink, .try-list, .try-detail, .ink-card, .consent, .window, .privacy-card, .use, .install, .install-copy, .install-status:not(:empty), .float { border: 1px solid CanvasText; }
   /* Drawn in white for the dark card, which forced colours may turn light. */
   .privacy-mac { display: none; }
 }
 
-/* The MacBook in the hero. Everything on its screen is measured in cqw, 1% of the screen's width,
-   so the picture keeps its proportions at every size. Its colours stay the same in dark mode, like a real screen. */
-.symbols { position: absolute; width: 0; height: 0; }
-.mac-lid { width: 90%; margin-inline: auto; padding: 1.3% 1.3% 1.5%; border-radius: 1.25rem 1.25rem 0 0; background: #0a0a0b; box-shadow: 0 0 0 1.5px #8d8f95; }
-.mac-screen { position: relative; aspect-ratio: 16 / 10; overflow: hidden; container-type: size; border-radius: 0.625rem 0.625rem 0.25rem 0.25rem; background: #1d1d1f; color: #1d1d1f; line-height: 1.3; }
-.mac-notch { position: absolute; z-index: 2; inset: 0 0 auto; width: 13cqw; height: 2.7cqw; margin-inline: auto; border-radius: 0 0 1.1cqw 1.1cqw; background: #0a0a0b; pointer-events: none; }
-.mac-base { position: relative; aspect-ratio: 48 / 1; border-radius: 0.125rem 0.125rem 1.25rem 1.25rem; background: linear-gradient(#d9dbdf, #b4b6bc 45%, #84868d); }
-.mac-base::before { content: ""; position: absolute; inset: 0 0 auto; width: 15%; height: 45%; margin-inline: auto; border-radius: 0 0 0.5rem 0.5rem; background: #92949b; }
+/* The demo on the first screen of the home page. Its looks follow the Mac app: the pin, the comment box, the list of comments.
+   src/parts/try.html holds its parts and src/js/try.js runs it. */
+:root {
+  --try-ink: #141414;
+  --try-raised: #2b2b2b;
+  --try-pop: cubic-bezier(0.3, 1.45, 0.45, 1);
+  --try-list-width: 18rem;
+  --try-list-top: 5.5rem;
+  /* A file, not a data address: the site only allows pictures from itself. */
+  --try-cursor: url("/images/pin-cursor.svg") 3 3, crosshair;
+}
+/* The app's own tag colours */
+[data-colour="later"], [data-tag="later"] { --c: #61a8ff; }
+[data-colour="build"], [data-tag="build"] { --c: #ab8fff; }
+[data-colour="remember"], [data-tag="remember"] { --c: #f5c945; }
+[data-colour="todo"], [data-tag="todo"] { --c: #ff786e; }
+[data-colour="idea"], [data-tag="idea"] { --c: #61cc7d; }
 
-.glass, .desk, .scenes, .scene, .target { position: absolute; inset: 0; }
-.target { width: 100%; padding: 0; border: 0; background: none; cursor: crosshair; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-.target:focus-visible { outline-color: #fff; outline-offset: -5px; box-shadow: inset 0 0 0 3px #141414; border-radius: 0.625rem; }
-.demo.has-started[data-state="pointer"] .target:hover, .demo.is-following .target:hover { cursor: none; }
-.ink { --panel-width: clamp(11.75rem, 42cqw, 17rem); --panel-height: clamp(6rem, 18cqw, 7.5rem); }
-.ink[data-state="open"] { translate: var(--shift, 0); }
-.is-touring .ink { pointer-events: none; }
+/* The frost and the pins cover the page from its first line to its last, so they are placed against the whole page. */
+body { position: relative; }
+/* Only the demo's own buttons: the page copied into a screenshot keeps its looks. */
+:where(.try button:not(.try-shot-page *)) { font: inherit; cursor: pointer; }
+/* The cookie question stays above the demo, and is answered, not pinned. */
+.consent { z-index: 50; }
 
-/* One desktop that never moves. Each window has its own layer, and the one in use comes to the front. */
-.desk, .scene { font-size: 1.5cqw; }
-.desk { background: linear-gradient(#a9c6d8, #dfe3e2 42%, #f3d9c1 62%); }
-.scenes { isolation: isolate; }
-.scene.is-current { z-index: 1; }
-.scene:not(.is-current) .menu-bar { visibility: hidden; }
-.scene:not(.is-current) .lights i { background: #c5c8ce; }
-.scene svg { max-width: none; }
-.app, .mac-window { position: absolute; overflow: hidden; background: #fff; }
-.app { inset: 3.2cqw 0 0; display: flex; flex-direction: column; border-radius: 1.6cqw; transform-origin: 0 0; }
-.app, .files { box-shadow: 0 0 0 1px rgb(20 40 60 / 0.14), 0 2cqw 5cqw rgb(20 40 60 / 0.3); }
-.browser { translate: 2cqw 1.6cqw; scale: 0.52; }
-.design { translate: 47cqw 15.4cqw; scale: 0.51; }
-.menu-bar { position: absolute; z-index: 1; inset: 0 0 auto; display: flex; align-items: center; gap: 1.7cqw; height: 3.2cqw; padding-inline: 2cqw; background: rgb(255 255 255 / 0.5); }
-.menu-bar em { display: flex; align-items: center; gap: 1.2cqw; margin-inline-start: auto; font-style: normal; font-variant-numeric: tabular-nums; }
-.menu-bar em > svg:not(.feather) { width: 8.4cqw; height: 1.8cqw; }
-.menu-bar .feather { width: 1.8cqw; height: 2cqw; }
-.lights { display: flex; gap: 0.8cqw; }
-.lights i { width: 1.35cqw; height: 1.35cqw; border-radius: 50%; background: #ff5f57; }
-.lights i:nth-child(2) { background: #febc2e; }
-.lights i:nth-child(3) { background: #28c840; }
+/* In the demo the pointer is the app's pin, and its sharp corner is the spot. */
+body.is-demo, body.is-demo :not([data-try], [data-try] *, [data-consent], [data-consent] *), .try-frost { cursor: var(--try-cursor) !important; }
 
-/* Desktop */
-.wallpaper { position: absolute; inset: 0; width: 100%; height: 100%; }
-.files { inset: 32.6cqw auto auto 6cqw; display: flex; width: 60cqw; height: 37cqw; border-radius: 1.5cqw; scale: 0.55; transform-origin: 0 0; }
-.files-side { display: grid; align-content: start; gap: 0.4cqw; width: 15cqw; padding: 1.7cqw 1cqw; background: #eceef0; }
-.files-side .lights { margin: 0 0 1.6cqw 0.7cqw; }
-.files-side span { padding: 0.6cqw 0.9cqw; border-radius: 0.7cqw; }
-.files-side .is-on { background: #d3d7db; font-weight: 600; }
-.files-main { flex: 1; padding: 1.5cqw 2cqw; }
-.files-title { font-size: 1.8cqw; font-weight: 650; }
-.files-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4cqw 1cqw; margin-block-start: 2.6cqw; }
-.files-grid span { display: grid; justify-items: center; gap: 0.7cqw; }
-.files-grid svg { width: 8.6cqw; height: 7.2cqw; }
-.files-grid b { padding: 0 0.8cqw; border-radius: 0.5cqw; background: #1f6fd6; color: #fff; font-weight: 500; }
-.dock { position: absolute; inset: auto 0 1.4cqw; display: flex; gap: 1cqw; width: fit-content; margin-inline: auto; padding: 0.9cqw; border-radius: 2.1cqw; background: rgb(255 255 255 / 0.38); }
-.dock i { position: relative; display: grid; place-items: center; width: 5cqw; height: 5cqw; border-radius: 1.25cqw; color: #fff; font: 600 2.3cqw / 1 var(--font); }
-.dock svg { width: 100%; height: 100%; }
-.dock .is-open::after { content: ""; position: absolute; inset: auto 0 -0.65cqw; width: 0.45cqw; height: 0.45cqw; margin-inline: auto; border-radius: 50%; background: #1d1d1f; }
-.dock svg:not(.mark) { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-.tile-blue { background: #2f7fd0; }
-.tile-sky { background: #45a9d6; }
-.dock .tile-white { background: #fff; color: #1d1d1f; }
-.dock .tile-yellow { background: #f6d365; color: #5f4a0c; }
-.tile-green { background: #3fae67; }
-.tile-red { background: #e0566a; }
-.tile-black { background: #26282c; }
 
-/* Tabs of the browser and the design app */
-.tabs { flex: none; display: flex; align-items: center; gap: 0.5cqw; height: 4.4cqw; padding: 0.7cqw 1.6cqw 0; background: #dde1e7; }
-.tabs .lights { margin: 0 1.6cqw 0.7cqw 0; }
-.tab { display: flex; align-items: center; justify-content: space-between; width: 19cqw; height: 100%; padding-inline: 1.5cqw 1.1cqw; border-radius: 1.1cqw 1.1cqw 0 0; color: #4b5059; white-space: nowrap; }
-.tab.is-on { background: #fff; color: #1d1d1f; }
-.tab s { position: relative; width: 1cqw; height: 1cqw; }
-.tab s::before, .tab s::after { content: ""; position: absolute; inset: 0.43cqw -0.1cqw; height: 1px; background: #767b84; rotate: 45deg; }
-.tab s::after { rotate: -45deg; }
-.plus { width: 1.4cqw; height: 1.4cqw; margin: 0 0 0.7cqw 1cqw; fill: none; stroke: #4b5059; stroke-width: 1.3; }
+/* ───── The invitation, half a second after landing ───── */
+.try-invite { position: absolute; inset: 6rem auto auto 50%; z-index: 20; display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem 0.5rem 0.5rem; border: 0; border-radius: 1.5rem; background: var(--sample); box-shadow: 0 10px 28px rgb(255 159 67 / 0.4); color: var(--try-ink); translate: -50% -0.75rem; scale: 0.8; opacity: 0; visibility: hidden; transition: translate 0.5s var(--try-pop), scale 0.5s var(--try-pop), opacity 0.2s, visibility 0s 0.2s; }
+.is-invited .try-invite { translate: -50% 0; scale: 1; opacity: 1; visibility: visible; transition-delay: 0s; animation: try-ring 1.8s ease-out 0.6s infinite; }
+.try-invite svg { width: 1.75rem; height: 1.75rem; fill: var(--try-ink); stroke: var(--try-ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.try-invite svg path:last-child { stroke: #fff; }
+.try-invite span { font-size: 0.875rem; opacity: 0.8; }
+@keyframes try-ring { from { box-shadow: 0 0 0 0 color-mix(in oklab, var(--sample) 75%, transparent); } to { box-shadow: 0 0 0 16px transparent; } }
 
-/* Browser */
-.address { flex: none; display: flex; align-items: center; gap: 1.6cqw; height: 4.6cqw; padding-inline: 1.6cqw; border-block-end: 1px solid #e4e6ea; }
-.address svg { width: 10.5cqw; height: 2.3cqw; fill: none; stroke: #4b5059; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.address span { flex: 1; padding: 0.55cqw 1.6cqw; border-radius: 2cqw; background: #eef0f4; }
-.person { width: 2.4cqw; height: 2.4cqw; border-radius: 50%; background: #7a9e8b; }
-.more { width: 0.4cqw; height: 0.4cqw; margin-inline: 0.6cqw; border-radius: 50%; background: #4b5059; box-shadow: 0 -0.7cqw #4b5059, 0 0.7cqw #4b5059; }
-.site { flex: 1; display: flex; flex-direction: column; min-height: 0; padding: 0 6cqw 3.4cqw; }
-.site-head { display: flex; align-items: center; gap: 2.4cqw; height: 5.4cqw; color: #5f6169; }
-.site-head b { margin-inline-end: auto; color: #1d1d1f; font-size: 1.8cqw; }
-.site-body { flex: 1; display: grid; grid-template-columns: 1fr 17cqw; gap: 5cqw; min-height: 0; }
-.site-body > div { display: flex; flex-direction: column; min-height: 0; }
-.site-title { font-size: 3.6cqw; font-weight: 650; letter-spacing: -0.03em; line-height: 1.2; }
-.site-text { color: #5f6169; font-size: 1.75cqw; }
-.chart { display: flex; flex: 1; align-items: end; gap: 1.3cqw; min-height: 0; margin-block-start: 2cqw; }
-.chart span { display: flex; flex: 1; align-items: end; justify-content: center; height: 40%; padding-block-end: 0.8cqw; border-radius: 0.8cqw; background: #e6e8eb; color: #5f6169; }
-.chart span:nth-child(2) { height: 62%; }
-.chart span:nth-child(3) { height: 50%; }
-.chart span:nth-child(4) { height: 100%; }
-.chart span:nth-child(5) { height: 74%; }
-.chart span:nth-child(6) { height: 34%; }
-.chart span:nth-child(7) { height: 26%; }
-.chart .is-marked { background: #ff9f43; color: #141414; }
-.site-side { justify-content: end; gap: 1cqw; color: #5f6169; }
-.site-side p { color: #1d1d1f; font-size: 6.4cqw; font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
-.site-side span { margin-block-end: 1.6cqw; font-size: 1.75cqw; }
-.site-side i { height: 1px; margin-block: 1cqw; background: #dfe1e5; }
+/* ───── In the demo: an orange frame, and the app's hint at the top ───── */
+.try-frame { position: fixed; inset: 0; z-index: 40; border: 3px solid var(--sample); border-radius: 0.875rem; pointer-events: none; opacity: 0; scale: 1.02; transition: opacity 0.25s, scale 0.45s var(--try-pop); }
+.is-demo .try-frame { opacity: 1; scale: 1; }
+.try-hint { position: fixed; inset: 0.875rem auto auto 50%; z-index: 46; display: flex; align-items: center; gap: 0.625rem; padding: 0.375rem; border-radius: 1.25rem; background: var(--try-raised); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.12), 0 12px 30px rgb(0 0 0 / 0.28); color: #fff; font-size: 0.8125rem; font-weight: 500; white-space: nowrap; translate: -50% -200%; opacity: 0; visibility: hidden; transition: translate 0.45s var(--try-pop), opacity 0.2s, visibility 0s 0.2s; }
+.is-demo:not(.is-composing) .try-hint { translate: -50% 0; opacity: 1; visibility: visible; transition-delay: 0s; }
+/* The hint and the comment box are dark in both looks: the mark of the keyboard on them is white. */
+.try-ink :focus-visible, .try-hint :focus-visible { outline-color: #fff; }
+.try-hint:focus { outline: 0; }
+.try-hint > b { padding: 0.125rem 0.625rem; border-radius: 1rem; background: var(--sample); color: var(--try-ink); font-weight: 700; }
+.try-hint kbd { margin-inline: 0.5rem 0.125rem; padding: 0.0625rem 0.375rem; border-radius: 5px; background: rgb(255 255 255 / 0.16); color: #fff; font: 600 0.6875rem / 1.5 var(--font); }
+.try-hint-next, .is-next .try-hint-first, .try-hint [data-finish] { display: none; }
+.is-next .try-hint-next { display: inline; }
+.is-next .try-hint [data-finish] { display: inline-block; background: var(--sample); }
+/* A finger has no keys, and a narrow window has no room to name them. */
+@media (hover: none), (max-width: 40rem) { .try-keys { display: none; } }
+.try-hint button { padding: 0.1875rem 0.75rem; border: 0; border-radius: 1rem; background: #fff; color: var(--try-ink); font-size: 0.8125rem; font-weight: 650; }
 
-/* Design app */
-.design .tabs { background: #ececee; }
-.design-body { flex: 1; display: grid; grid-template-columns: 16cqw 1fr 16cqw; min-height: 0; border-block-start: 1px solid #e2e2e4; font-size: 1.35cqw; }
-.panel { display: flex; flex-direction: column; gap: 0.3cqw; padding: 1.4cqw 1cqw; background: #fff; }
-.panel p { padding-inline: 0.6cqw; font-size: 1.5cqw; font-weight: 600; }
-.panel small { margin-block: 1.5cqw 0.3cqw; padding-inline: 0.6cqw; color: #6d6d73; font-size: 1.2cqw; }
-.layers { border-inline-end: 1px solid #e2e2e4; }
-.layers span { padding: 0.45cqw 0.6cqw; border-radius: 0.5cqw; }
-.layers .is-in { padding-inline-start: 2cqw; }
-.layers .is-on { background: #dcecfd; }
-.props { border-inline-start: 1px solid #e2e2e4; }
-.props div { display: flex; gap: 0.6cqw; padding-inline: 0.6cqw; }
-.props div span { flex: 1; padding: 0.5cqw 0.8cqw; border-radius: 0.5cqw; background: #f3f3f4; }
-.props .props-top { align-items: center; justify-content: space-between; margin-block-end: 1.4cqw; }
-.props-top i { width: 2.2cqw; height: 2.2cqw; border-radius: 50%; background: #c98a6b; }
-.props-top u { padding: 0.5cqw 1.2cqw; border-radius: 0.6cqw; background: #0d7fe8; color: #fff; text-decoration: none; }
-.props .fill::before { content: ""; display: inline-block; width: 1.2cqw; height: 1.2cqw; margin-inline-end: 0.7cqw; border-radius: 0.2cqw; background: #ff9f43; vertical-align: -0.15cqw; }
-.canvas { position: relative; display: flex; justify-content: center; gap: 5cqw; padding-block-start: 5.6cqw; overflow: hidden; background: #ededee; }
-.board { position: relative; display: flex; flex-direction: column; gap: 0.9cqw; width: 19cqw; height: 35.5cqw; padding: 1.4cqw; background: #fff; }
-.board small { position: absolute; inset: -2.3cqw auto auto 0; color: #6d6d73; font-size: 1.25cqw; }
-.board b { font-size: 2cqw; letter-spacing: -0.02em; }
-.board > span { color: #6d6d73; }
-.board > i { height: 0.8cqw; border-radius: 0.4cqw; background: #e6e8eb; }
-.board > i + i { width: 70%; }
-.board-photo { height: 12cqw; margin: -1.4cqw -1.4cqw 0.5cqw; background: linear-gradient(#cfe0e8, #f3d9c1); }
-.board-photo svg { width: 100%; height: 100%; }
-.board-map { height: 9cqw; background: #dbe6dc; }
-.board em { position: relative; align-self: start; margin-block-start: 1cqw; padding: 0.7cqw 1.7cqw; border-radius: 0.9cqw; background: #ff9f43; color: #141414; font-style: normal; font-weight: 600; outline: 1.5px solid #0d7fe8; outline-offset: 0.3cqw; }
-.board em u { position: absolute; inset: calc(100% + 0.9cqw) auto auto 50%; padding: 0.1cqw 0.6cqw; border-radius: 0.4cqw; background: #0d7fe8; color: #fff; font-size: 1.1cqw; font-weight: 500; text-decoration: none; white-space: nowrap; translate: -50% 0; }
-.tools { position: absolute; inset: auto 0 1.6cqw; width: fit-content; margin-inline: auto; padding: 0.6cqw; border-radius: 1.2cqw; background: #fff; box-shadow: 0 0.4cqw 1.4cqw rgb(0 0 0 / 0.16); }
-.tools svg { width: 21cqw; height: 3.5cqw; fill: none; stroke: #2c2c30; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
-.tools rect { stroke: none; }
-.tools .on { fill: #fff; stroke: #fff; }
+/* Once a spot is pinned the rest of the page frosts over, clear around the pin. A click on it moves the pin. */
+.try-frost { position: absolute; inset: 0; z-index: 28; background: rgb(0 0 0 / 0.3); -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); -webkit-mask-image: radial-gradient(circle at var(--x, 50%) var(--y, 50%), transparent 4rem, #000 15rem); mask-image: radial-gradient(circle at var(--x, 50%) var(--y, 50%), transparent 4rem, #000 15rem); opacity: 0; visibility: hidden; transition: opacity 0.3s, visibility 0s 0.3s; }
+.is-composing .try-frost { opacity: 1; visibility: visible; transition-delay: 0s; }
 
-/* The invitation, larger than the screen: it hangs over the edge of the Mac */
-.mac { position: relative; }
-.try { position: absolute; z-index: 3; inset: 13% 0 auto auto; display: flex; align-items: center; gap: 1.25rem; padding: 1.25rem 1.5rem; border: 0; border-radius: 1.75rem 1.75rem 1.75rem 6px; background: var(--sample); box-shadow: 0 1.25rem 3rem rgb(0 0 0 / 0.35); color: #141414; font: inherit; line-height: 1.25; text-align: start; white-space: nowrap; cursor: pointer; }
-.try b { display: block; font-size: 1.375rem; font-weight: 650; letter-spacing: -0.01em; }
-.try svg { flex: none; width: 2rem; fill: #141414; stroke: #fff; stroke-width: 1.6; stroke-linejoin: round; }
-.try:focus-visible { border-radius: 1.75rem 1.75rem 1.75rem 6px; }
-.is-yours .try { visibility: hidden; opacity: 0; }
+/* ───── Pins and the comment box, on the page itself ───── */
+.try-pins { position: absolute; inset: 0 auto auto 0; z-index: 30; }
+.try-pin, .try-mark { display: grid; place-items: center; border-radius: 3px 50% 50% 50%; background: var(--try-ink); box-shadow: 0 0 0 1.5px #fff, 0 4px 10px rgb(0 0 0 / 0.3); color: #fff; font: 700 0.75rem / 1 var(--font); }
+.try-pin { position: absolute; width: 1.625rem; height: 1.625rem; }
 
-/* After the press: the pointer carries one line, and an orange edge says the screen is the visitor's */
-.coach { position: absolute; inset: 0.1875rem auto auto 2.75rem; padding: 0.375rem 0.875rem; border-radius: 1rem; background: var(--sample); box-shadow: 0 0.25rem 0.75rem rgb(0 0 0 / 0.25); color: #141414; font-size: 0.9375rem; font-weight: 650; line-height: 1.3; white-space: nowrap; pointer-events: none; visibility: hidden; opacity: 0; }
-.coach[data-side="left"] { inset-inline: auto 0.625rem; }
-.is-yours:not(.has-started)[data-state="pointer"] .coach { visibility: visible; opacity: 1; }
-.glass { border-radius: inherit; }
-.glass::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 3px var(--sample); opacity: 0; pointer-events: none; }
-.is-yours .glass::after { opacity: 1; }
+.try-ink { position: absolute; z-index: 2; display: flex; flex-direction: column; width: min(23.25rem, calc(100vw - 1.5rem)); min-height: 8.875rem; padding: 1.125rem 0.75rem 0.75rem 1.125rem; border-radius: 4px 24px 24px 24px; background: var(--try-ink); box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.14), 0 24px 60px rgb(0 0 0 / 0.45); color: #fff; text-align: start; transform-origin: 0 0; translate: var(--shift, 0px) 0; scale: 0.1; opacity: 0; transition: scale 0.42s var(--try-pop), opacity 0.12s; }
+.try-ink.is-open { scale: 1; opacity: 1; }
+/* --shift slides the box sideways where neither side of the pin has room for it, as on a phone. */
+.try-ink[data-corner="top-right"] { translate: calc(-100% + var(--shift, 0px)) 0; border-radius: 24px 4px 24px 24px; transform-origin: 100% 0; }
+.try-ink[data-corner="bottom-left"] { translate: var(--shift, 0px) -100%; border-radius: 24px 24px 24px 4px; transform-origin: 0 100%; }
+.try-ink[data-corner="bottom-right"] { translate: calc(-100% + var(--shift, 0px)) -100%; border-radius: 24px 24px 4px 24px; transform-origin: 100% 100%; }
+.try-ink.is-wrong { animation: try-no 0.4s; }
+@keyframes try-no { 20% { transform: translateX(-7px); } 45% { transform: translateX(6px); } 70% { transform: translateX(-3px); } }
 
-/* Below the Mac: the shortcut, then the visitor's own comment, and the pause button */
-.demo-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; width: 90%; min-height: 4.5rem; margin: 1.25rem auto 0; }
-.shelf { flex: 1; display: grid; align-items: center; min-width: 0; }
-.shelf > * { grid-area: 1 / 1; }
-.shelf .shelf-hint { text-align: start; }
-.shelf .note-row { padding: 0; margin: 0; background: none; }
-.demo-controls { margin-inline-end: -0.8125rem; }
-.tour-toggle { display: grid; place-items: center; width: 2.5rem; height: 2.75rem; padding: 0; border: 0; background: none; color: var(--text); cursor: pointer; }
-.tour-toggle svg { width: 0.875rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.tour-toggle .for-play { fill: currentColor; stroke-width: 1.2; }
-.tour-toggle .for-play, .is-paused .for-pause { display: none; }
-.is-paused .for-play { display: inline; }
-.thumb .mac-screen { position: absolute; inset: 0 auto auto 0; aspect-ratio: auto; border-radius: 0; transform-origin: 0 0; }
+.try-ink-top { display: flex; align-items: start; gap: 0.75rem; }
+.try-ink textarea { flex: 1; min-width: 0; height: 2.75rem; padding: 0; border: 0; outline: 0; resize: none; background: none; color: #fff; font: 400 1rem / 1.375 var(--font); caret-color: var(--sample); }
+.try-ink textarea::placeholder { color: rgb(255 255 255 / 0.6); }
+/* The keys, on the second line while nothing is typed */
+.try-ink-hint { margin-top: -1.3125rem; color: rgb(255 255 255 / 0.5); font-size: 0.8125rem; line-height: 1.3125rem; pointer-events: none; }
+.try-ink-top:has(textarea:not(:placeholder-shown)) + .try-ink-hint { visibility: hidden; }
+.try-more { display: flex; align-items: center; gap: 0.375rem; margin-top: -0.125rem; padding: 0.1875rem 0.5rem; border: 0; border-radius: 0.5rem; background: none; color: rgb(255 255 255 / 0.77); font-size: 0.8125rem; font-weight: 500; transition: background 0.15s, color 0.15s; }
+.try-more svg { width: 0.75rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+.try-more b { font-weight: 500; }
+.try-more i { width: 3px; height: 3px; border-radius: 50%; background: currentColor; }
+
+.try-ink-foot { display: flex; align-items: end; gap: 0.5rem; min-height: 2.25rem; margin-top: auto; padding-top: 0.75rem; }
+.try-choices, .try-tags { display: flex; align-items: center; gap: 0.375rem; margin-inline-start: -0.375rem; }
+.try-tags { flex-wrap: wrap; }
+.try-chip { display: inline-flex; align-items: center; justify-content: center; gap: 0.375rem; height: 2rem; padding-inline: 0.75rem; border: 0; border-radius: 1rem; background: none; color: rgb(255 255 255 / 0.77); font-size: 0.8125rem; font-weight: 500; white-space: nowrap; transition: background 0.15s, color 0.15s; }
+.try-chip:hover, .try-more:hover { background: rgb(255 255 255 / 0.1); color: #fff; }
+.try-chip svg { width: 0.625rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.try-cancel { display: none; }
+@media (hover: none) { .try-cancel { display: inline-flex; } }
+.try-bell { width: 2rem; padding: 0; }
+.try-bell svg { width: 1rem; stroke-width: 1.3; }
+.try-bell[aria-pressed="true"] { color: var(--sample); }
+.try-bell[aria-pressed="true"] svg { fill: currentColor; }
+.try-tags .try-chip:not([data-tag=""]), .try-ink:not([data-colour=""]) .try-tag-pick { background: color-mix(in srgb, var(--c) 48%, var(--try-ink)); color: #fff; font-weight: 600; }
+.try-tags .try-chip[aria-pressed="true"] { background: var(--c); color: var(--try-ink); }
+.try-ink-warn { align-self: center; color: #ff8a8a; font-size: 0.8125rem; font-weight: 600; }
+.try-ink:not(.is-picking) .try-tags, .try-ink.is-picking .try-choices, .try-ink.is-warned :is(.try-tags, .try-choices), .try-ink[data-colour=""] .try-tags [data-tag=""] { display: none; }
+/* The warning's place is never hidden, so its words are read aloud when they come. Empty, it takes no room. */
+.try-ink-warn:empty { position: absolute; }
+.try-send { display: grid; flex: none; place-items: center; width: 2.25rem; height: 2.25rem; margin-inline-start: auto; padding: 0; border: 0; border-radius: 50%; background: var(--sample); color: var(--try-ink); }
+.try-send svg { width: 0.8125rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: rotate 0.4s cubic-bezier(0.2, 0.9, 0.3, 1); }
+.try-send:hover svg { rotate: 45deg; }
+
+/* ───── The screenshot: a small copy of the page with a mark on each pin ───── */
+.try-shot { position: relative; display: block; overflow: hidden; background: var(--page); }
+.try-shot-page { position: absolute; inset: 0 auto auto 0; background: var(--page); color: var(--text); font: 400 var(--size-body) / 1.55 var(--font); letter-spacing: normal; text-align: start; white-space: normal; transform-origin: 0 0; pointer-events: none; }
+/* Nothing moves in a screenshot. Parts that animate in stand where they end up. */
+.try-shot-page, .try-shot-page * { animation: none !important; transition: none !important; }
+.try-shot .try-mark { position: absolute; width: 0.5rem; height: 0.5rem; box-shadow: 0 0 0 1px #fff; font-size: 0; }
+.try-shot.is-large .try-mark { width: 1.625rem; height: 1.625rem; box-shadow: 0 0 0 1.5px #fff, 0 4px 10px rgb(0 0 0 / 0.3); font-size: 0.75rem; }
+/* Saving: the window flashes and a copy of it shrinks into the list */
+.try-flash { position: fixed; inset: 0; z-index: 69; background: #fff; opacity: 0; pointer-events: none; }
+.try-flyer { position: fixed; inset: 0 auto auto 0; z-index: 70; border-radius: 0.5rem; box-shadow: 0 0 0 4px #fff, 0 30px 80px rgb(0 0 0 / 0.4); transform-origin: 0 0; pointer-events: none; }
+
+/* ───── The list on the left. It stays in view while the page scrolls. ───── */
+.try-list { position: fixed; inset: var(--try-list-top) auto auto 1rem; z-index: 44; display: flex; flex-direction: column; gap: 0.5rem; width: var(--try-list-width); max-height: calc(100dvh - var(--try-list-top) - 1rem); padding: 0.875rem 0.5rem 0.5rem; border-radius: 4px 1.25rem 1.25rem 1.25rem; background: var(--surface); box-shadow: 0 0 0 1px var(--surface-line), 0 18px 48px rgb(0 0 0 / 0.16); color: var(--text); text-align: start; translate: calc(-100% - 2rem); visibility: hidden; transition: translate 0.5s cubic-bezier(0.3, 1.1, 0.4, 1), visibility 0s 0.5s; }
+:is(.is-demo, .has-comments) .try-list { translate: 0; visibility: visible; transition-delay: 0s; }
+.try-list-title { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; padding-inline: 0.5rem; }
+.try-list-title b { font-size: 1.0625rem; font-weight: 700; letter-spacing: -0.02em; }
+.try-list-title span { color: var(--faint); font-size: 0.8125rem; }
+.try-rows { display: grid; gap: 0.125rem; min-height: 0; overflow-y: auto; }
+.try-empty { padding: 0 0.5rem 0.5rem; color: var(--faint); font-size: 0.8125rem; line-height: 1.4; }
+.has-comments .try-empty { display: none; }
+.try-row { display: flex; align-items: center; gap: 0.625rem; width: 100%; padding: 0.5rem; border: 0; border-radius: 0.875rem; background: none; color: inherit; text-align: start; transition: background 0.15s; }
+.try-row:hover { background: var(--fill); }
+.try-row.is-selected { background: color-mix(in oklab, var(--sample) 20%, var(--surface)); }
+.try-row-shot { flex: none; overflow: hidden; border-radius: 3px 0.5rem 0.5rem 0.5rem; box-shadow: 0 0 0 1px var(--surface-line); }
+.try-row.is-coming .try-row-shot { visibility: hidden; }
+.try-row.is-new .try-row-shot { animation: try-ring 0.9s ease-out 2; }
+.try-row-words { display: grid; gap: 0.1875rem; min-width: 0; }
+.try-row-text { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 0.875rem; font-weight: 550; line-height: 1.3; }
+.try-row-meta { display: flex; align-items: center; gap: 0.3125rem; min-width: 0; color: var(--faint); font-size: 0.75rem; line-height: 1.3; }
+.try-row-meta span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.try-dot { flex: none; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--c); }
+.try-row-bell { flex: none; width: 0.75rem; fill: var(--sample); stroke: var(--sample); }
+.try-row[data-colour=""] .try-dot, .try-row:not(.has-reminder) .try-row-bell { display: none; }
+/* The sample comments on the left make room for the real ones. */
+.float-1, .float-2, .float-3 { transition: opacity 0.3s; }
+:is(.is-demo, .has-comments) :is(.float-1, .float-2, .float-3) { opacity: 0; }
+
+/* ───── One comment, opened from the list: its screenshot, its words, its tag ───── */
+.try-detail { position: fixed; inset: var(--try-list-top) auto auto calc(1.75rem + var(--try-list-width)); z-index: 45; display: grid; gap: 0.875rem; width: min(34rem, calc(100vw - var(--try-list-width) - 3rem)); padding: 1rem; border-radius: 4px 1.25rem 1.25rem 1.25rem; background: var(--surface); box-shadow: 0 0 0 1px var(--surface-line), 0 24px 60px rgb(0 0 0 / 0.22); color: var(--text); text-align: start; transform-origin: 0 0; animation: try-detail-in 0.35s var(--try-pop); }
+.try-detail[hidden] { display: none; }
+@keyframes try-detail-in { from { scale: 0.85; opacity: 0; } }
+.try-detail-head { display: flex; align-items: center; justify-content: space-between; color: var(--faint); font-size: 0.8125rem; }
+.try-detail-head button { width: 1.75rem; height: 1.75rem; padding: 0; border: 0; border-radius: 50%; background: var(--fill); color: var(--text); font-size: 1.125rem; line-height: 1; }
+.try-detail-shot { overflow: hidden; border-radius: 4px 1rem 1rem 1rem; box-shadow: 0 0 0 1px var(--surface-line); }
+.try-detail-texts { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; line-height: 1.45; }
+.try-detail-texts li { display: flex; align-items: baseline; gap: 0.625rem; }
+.try-detail-texts .try-mark { flex: none; width: 1.375rem; height: 1.375rem; box-shadow: none; font-size: 0.6875rem; font-style: normal; translate: 0 0.125rem; }
+.try-detail-texts.is-single .try-mark { display: none; }
+.try-detail-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.try-detail-tag { padding: 0.3125rem 0.75rem; border-radius: 1rem; background: color-mix(in oklab, var(--c) 24%, var(--surface)); color: color-mix(in oklab, var(--c) 35%, var(--text)); font-size: 0.8125rem; font-weight: 650; }
+.try-detail-remind { display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.3125rem 0.75rem; border-radius: 1rem; background: color-mix(in oklab, var(--sample) 18%, var(--surface)); font-size: 0.8125rem; font-weight: 550; }
+.try-detail-remind svg { width: 0.875rem; fill: var(--sample); stroke: var(--sample); }
+.try-detail[data-colour=""] .try-detail-tag, .try-detail:not(.has-reminder) .try-detail-remind { display: none; }
+.try-ai { display: inline-flex; align-items: center; gap: 0.4375rem; margin-inline-start: auto; padding: 0.5rem 1rem; border: 0; border-radius: 1.25rem; background: var(--sample); color: var(--try-ink); font-size: 0.9375rem; font-weight: 650; }
+.try-ai svg { width: 0.875rem; fill: currentColor; }
+.try-ai:disabled { background: var(--fill); color: var(--text); cursor: default; }
+.try-detail-note { color: var(--faint); font-size: 0.75rem; }
+
+/* Narrower windows have no free margin: the list shrinks to its screenshots. */
+@media (max-width: 83.99rem) {
+  :root { --try-list-width: 6.25rem; }
+  .try-row-words, .try-empty, .try-list-title b { display: none; }
+  .try-list-title, .try-row { justify-content: center; }
+  .try-list-title { padding-inline: 0; }
+  .try-list-title span { font-size: 0.75rem; white-space: nowrap; }
+}
 
 @media (max-width: 40rem) {
-  .mac { margin-inline: calc(-0.6 * var(--gutter)); }
-  .mac-lid { border-radius: 0.75rem 0.75rem 0 0; }
-  .mac-screen { border-radius: 0.375rem 0.375rem 0.125rem 0.125rem; }
-  .ink .ink-body { padding: 0.75rem 0.5rem 0.5rem 0.875rem; }
-  .try { inset: -1rem 0 auto auto; gap: 0.75rem; padding: 0.75rem 1rem; }
-  .try b { font-size: 1.0625rem; }
-  .try svg { width: 1.5rem; }
-  .try-detail { display: none; }
-  .demo-foot { width: 100%; gap: 0.5rem; }
-  .shelf { min-height: 3.5rem; }
+  /* The demo on a phone: the left has no room, so the list is a strip along the bottom and a comment opens above it. */
+  :root { --try-strip: 4.75rem; }
+  /* The pill needs a little more air between the top bar and the heading than a phone leaves. */
+  .hero { padding-block-start: 4.5rem; }
+  .try-invite { inset-block-start: 5.125rem; }
+  .try-invite span { display: none; }
+  .try-list { inset: auto 0.5rem max(0.5rem, env(safe-area-inset-bottom)) 0.5rem; flex-direction: row; align-items: center; width: auto; height: var(--try-strip); padding: 0.375rem 0.375rem 0.375rem 0.75rem; translate: 0 calc(100% + 1.5rem); }
+  .try-rows { display: flex; flex: 1; overflow-x: auto; overflow-y: hidden; }
+  .try-rows:empty { display: none; }
+  .try-empty { display: block; flex: 1; padding: 0; }
+  .has-comments .try-empty { display: none; }
+  .try-row { flex: none; width: auto; padding: 0.375rem; }
+  .try-detail { inset: auto 0.5rem calc(var(--try-strip) + 1.25rem) 0.5rem; width: auto; max-height: calc(100dvh - var(--try-strip) - 2.5rem); overflow-y: auto; transform-origin: 0 100%; }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .is-touring .ink-anchor { transition: transform 0.95s cubic-bezier(0.45, 0, 0.15, 1); }
-  .shelf-hint { transition: opacity 0.15s ease-out; }
-  /* The invitation comes in from the right once the Mac is in view, and moves a little now and then. */
-  .try { opacity: 0; transition: opacity 0.2s ease-out, visibility 0.2s, scale 0.15s ease-out; }
-  .is-seen:not(.is-yours) .try { opacity: 1; animation: try-in 0.8s var(--spring) backwards 1.2s, try-nudge 7s ease-in-out 5s infinite; }
-  .is-seen.is-paused:not(.is-yours) .try { animation: try-in 0.8s var(--spring) backwards 1.2s; }
-  .demo .try:focus-visible { opacity: 1; animation-delay: 0s, 5s; } /* Never an unseen button under the keyboard. */
-  .try:active { scale: 0.96; }
-  @keyframes try-in { from { opacity: 0; transform: translateX(120%); } }
-  @keyframes try-nudge { 0%, 10%, 100% { translate: 0; } 2% { translate: -10px; } 4% { translate: 0; } 6% { translate: -6px; } 8% { translate: 0; } }
-  .coach { transition: opacity 0.2s ease-out; }
-  .glass::after { transition: opacity 0.3s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  /* The demo stands still: nothing slides, grows, pulses or flies. try.js leaves out the flash and the flying screenshot. */
+  [data-try], [data-try] * { animation: none !important; transition: none !important; }
 }
-@media (scripting: none) { .ink-anchor, .try { display: none; } }

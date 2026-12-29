@@ -24,9 +24,9 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<script src="/js/early-view.js?v=dca8c9e2"></script>
-<link rel="stylesheet" href="/styles.css?v=0da86fb1">
-<script type="module" src="/js/main.js?v=dca8c9e2"></script>
+<script src="/js/early-view.js?v=f779a03c"></script>
+<link rel="stylesheet" href="/styles.css?v=0dcd693b">
+<script type="module" src="/js/main.js?v=f779a03c"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Anywhere Comment","description":"Comment on anything on your Mac.","url":"https://anywherecomment.app/","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS 14 or later","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 </head>
 <body>
@@ -40,6 +40,64 @@
 </button>
 <a class="button button-small" href="/#waiting-list">Join the list</a>
 </header>
+<div class="try" data-try>
+<button class="try-invite" type="button" data-enter><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M5.5 2H17A15 15 0 1 1 2 17V5.5A3.5 3.5 0 0 1 5.5 2Z"/><path d="M11 17h12M17 11v12"/></svg><b>Try it now</b><span>Pin a comment on this page</span></button>
+<div class="try-frost" data-frost></div>
+<div class="try-pins"></div>
+<div class="try-frame"></div>
+<div class="try-flash"></div>
+<div class="try-hint" role="group" aria-label="Demo" tabindex="-1">
+<b>Demo</b>
+<span class="try-hint-first"><span class="for-mouse">Click</span><span class="for-touch">Tap</span> anywhere to pin a comment<span class="try-keys"> <kbd>esc</kbd> to finish</span></span>
+<span class="try-hint-next"><span class="for-mouse">Click</span><span class="for-touch">Tap</span> the next spot<span class="try-keys"> <kbd>return</kbd> to finish <kbd>esc</kbd> to go back</span></span>
+<button type="button" data-finish>Save</button>
+<button type="button" data-exit>Done</button>
+</div>
+<aside class="try-list" aria-label="Your comments">
+<p class="try-list-title"><b>All comments</b><span data-count role="status">0 comments</span></p>
+<div class="try-rows" data-rows></div>
+<p class="try-empty"><span class="for-mouse">Click</span><span class="for-touch">Tap</span> anything on the page. Your comment and its screenshot land here.</p>
+</aside>
+<section class="try-detail" aria-label="Comment" hidden>
+<p class="try-detail-head"><span data-detail-meta></span><button type="button" data-close aria-label="Close">×</button></p>
+<div class="try-detail-shot" data-detail-shot></div>
+<ol class="try-detail-texts" data-detail-texts></ol>
+<p class="try-detail-foot">
+<b class="try-detail-tag" data-detail-tag></b>
+<span class="try-detail-remind" data-detail-remind><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2a3.6 3.6 0 0 0-3.6 3.6c0 3-1.4 4.2-1.4 4.2h10s-1.4-1.2-1.4-4.2A3.6 3.6 0 0 0 8 2.2zM6.7 12.6a1.4 1.4 0 0 0 2.6 0"/></svg>Tomorrow, 9:00 AM</span>
+<button class="try-ai" type="button" data-ai><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.6 4.9 4.9 1.6-4.9 1.6L8 14.5 6.4 9.6 1.5 8l4.9-1.6z"/></svg><span data-ai-label>Send to AI</span></button>
+</p>
+<p class="try-detail-note">This is a demo. Nothing leaves this page.</p>
+</section>
+<template id="try-composer">
+<form class="try-ink" aria-label="New comment" novalidate>
+<div class="try-ink-top">
+<textarea placeholder="Add a comment" maxlength="140" rows="2" aria-label="Your comment" enterkeyhint="done" autocomplete="off"></textarea>
+<button class="try-more" type="button" data-more aria-label="Add another pin"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v9M1.5 6h9"/></svg><i></i><b data-pin-count>1</b></button>
+</div>
+<p class="try-ink-hint for-mouse" aria-hidden="true">↵ save · ⌃↵ send to AI</p>
+<div class="try-ink-foot">
+<div class="try-choices">
+<button class="try-chip try-tag-pick" type="button" data-pick><span data-tag-name>Tag</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
+<button class="try-chip try-bell" type="button" data-remind aria-pressed="false" aria-label="Remind me tomorrow"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2a3.6 3.6 0 0 0-3.6 3.6c0 3-1.4 4.2-1.4 4.2h10s-1.4-1.2-1.4-4.2A3.6 3.6 0 0 0 8 2.2zM6.7 12.6a1.4 1.4 0 0 0 2.6 0"/></svg></button>
+<button class="try-chip try-cancel" type="button" data-cancel>Cancel</button>
+</div>
+<div class="try-tags" role="group" aria-label="Tag"><button class="try-chip" type="button" data-tag="later">Later</button><button class="try-chip" type="button" data-tag="build">To build</button><button class="try-chip" type="button" data-tag="remember">Remember</button><button class="try-chip" type="button" data-tag="todo">Todo</button><button class="try-chip" type="button" data-tag="idea">Idea</button><button class="try-chip" type="button" data-tag="">No tag</button></div>
+<p class="try-ink-warn" role="status"></p>
+<button class="try-send" type="submit" aria-label="Save comment"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 11V1.5M1.8 5.7L6 1.5L10.2 5.7"/></svg></button>
+</div>
+</form>
+</template>
+<template id="try-row">
+<button class="try-row" type="button" data-row>
+<span class="try-row-shot" data-row-shot></span>
+<span class="try-row-words">
+<span class="try-row-text" data-row-text></span>
+<span class="try-row-meta"><i class="try-dot"></i><svg class="try-row-bell" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.2a3.6 3.6 0 0 0-3.6 3.6c0 3-1.4 4.2-1.4 4.2h10s-1.4-1.2-1.4-4.2A3.6 3.6 0 0 0 8 2.2zM6.7 12.6a1.4 1.4 0 0 0 2.6 0"/></svg><span data-row-meta></span></span>
+</span>
+</button>
+</template>
+</div>
 <main id="content" tabindex="-1">
 <section class="hero wrap">
 <div class="hero-text">
@@ -73,106 +131,6 @@
 </form>
 <p class="needs-script">To join the waiting list, write to <a href="mailto:support@anywherecomment.app?subject=Waiting%20list">support@anywherecomment.app</a>.</p>
 </div>
-
-<div class="demo" data-demo>
-<svg class="symbols" aria-hidden="true">
-<mask id="feather-vein"><path fill="#fff" d="M0 0h100v100H0z"/><path fill="none" stroke="#000" stroke-width="4.5" stroke-linecap="round" d="M33 66C38 52 47 41 60 32"/></mask><symbol id="feather" viewBox="16 12 66 76"><path fill="currentColor" mask="url(#feather-vein)" d="M77 17C52 19 33 34 29 60l-6 20a2.6 2.6 0 0 0 5 1.6l5-15c21 3 32-6 36-16l-10 1c8-4 13-9 15-16l-9 1c7-5 11-11 12-19.6Z"/></symbol>
-<symbol id="folder" viewBox="0 0 48 40"><path fill="#4aa3df" d="M3 6a4 4 0 0 1 4-4h11l5 5h18a4 4 0 0 1 4 4v23a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path fill="#7cc4f2" d="M3 14h42v20a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/></symbol>
-<symbol id="sheet" viewBox="0 0 48 40"><path fill="#fff" stroke="#c9ccd2" d="M12 1h17l8 8v30H12z"/><path fill="#e3e5e9" d="M29 1l8 8h-8z"/><path stroke="#b4b8c0" stroke-width="2" d="M17 17h15M17 23h15M17 29h9"/></symbol>
-<symbol id="picture" viewBox="0 0 48 40"><rect x="4" y="5" width="40" height="30" rx="2" fill="#fff" stroke="#c9ccd2"/><path fill="#bcd6e6" d="M7 8h34v24H7z"/><path fill="#6f9cb8" d="M7 28l11-10 8 7 6-5 9 7v5H7z"/><circle cx="33" cy="14" r="3" fill="#ff9f43"/></symbol>
-<symbol id="status" viewBox="0 0 64 14"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M2 3.5h18a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-1.5 1.5H2A1.5 1.5 0 0 1 .7 9V5A1.5 1.5 0 0 1 2 3.5z"/><path fill="currentColor" d="M2.5 5.3h12v3.4h-12zM23 5.7h1.5v2.6H23z"/><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M34 5.5c4.5-3.8 11.5-3.8 16 0M37 8.3c3-2.4 7-2.4 10 0"/><circle cx="42" cy="11.3" r="1.3" fill="currentColor"/></symbol>
-</svg>
-<div class="mac">
-<button class="try" type="button" data-part="try"><span><b>Try it on this Mac</b><span class="try-detail">It’s a demo. Nothing is saved.</span></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.5l12 7-5.4 1.3L8 16z"/></svg></button>
-<div class="mac-lid"><div class="mac-screen" data-part="screen">
-<div class="glass">
-<div class="desk" data-part="desk" aria-hidden="true">
-<svg class="wallpaper" viewBox="0 0 160 100" preserveAspectRatio="none"><path fill="#7fa2ba" d="M0 58C22 46 40 50 62 57s48-16 98-9v52H0z"/><path fill="#567f9c" d="M0 72c30-14 52-8 78 0s52-9 82-4v32H0z"/><path fill="#34597a" d="M0 86c34-10 60-7 92-1s46-4 68-3v18H0z"/></svg>
-<div class="dock">
-<i class="tile-blue is-open"><svg viewBox="0 0 24 24"><path d="M5 8h5l2 2h7v7H5z"/></svg></i>
-<i class="tile-red is-open"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M5 12h14M12 5c3 2 3 12 0 14M12 5c-3 2-3 12 0 14"/></svg></i>
-<i class="tile-black is-open"><svg viewBox="0 0 24 24"><path d="M7 17l1-4 7-7 3 3-7 7z"/></svg></i>
-<i class="tile-sky"><svg viewBox="0 0 24 24"><path d="M5 7.5h14v9H5zM5 8l7 5 7-5"/></svg></i>
-<i class="tile-white">24</i>
-<i class="tile-yellow"><svg viewBox="0 0 24 24"><path d="M6 9h12M6 12.5h12M6 16h7"/></svg></i>
-<i class="tile-green"><svg viewBox="0 0 24 24"><path d="M6 7h12v8h-6l-3.5 3v-3H6z"/></svg></i>
-<i class="tile-red"><svg viewBox="0 0 24 24"><path d="M10 16V7l7-1.5V14"/><circle cx="8.3" cy="16" r="1.7"/><circle cx="15.3" cy="14" r="1.7"/></svg></i>
-<i class="tile-black"><svg viewBox="0 0 24 24"><path d="M6 8l4 3.5L6 15M12 16h6"/></svg></i>
-<i class="tile-logo"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="25" fill="#ff9f43"/><g transform="translate(50 50) scale(1.22) translate(-50 -49)"><path fill="#141414" d="M77 17C52 19 33 34 29 60l-6 20a2.6 2.6 0 0 0 5 1.6l5-15c21 3 32-6 36-16l-10 1c8-4 13-9 15-16l-9 1c7-5 11-11 12-19.6Z"/><path fill="none" stroke="#ff9f43" stroke-width="3.5" stroke-linecap="round" d="M33 66C38 52 47 41 60 32"/></g></svg></i>
-</div>
-</div>
-<div class="scenes" data-part="scenes" aria-hidden="true">
-
-<div class="scene is-current" data-scene="Finder" data-say="Send this to the team on Friday">
-<div class="menu-bar"><b>Finder</b><span>File</span><span>Edit</span><span>View</span><span>Go</span><em><svg class="feather"><use href="#feather"/></svg><svg><use href="#status"/></svg>Thu 9:41</em></div>
-<div class="mac-window files" data-window>
-<div class="files-side"><div class="lights"><i></i><i></i><i></i></div><span>Recents</span><span class="is-on">Launch</span><span>Documents</span><span>Pictures</span></div>
-<div class="files-main"><p class="files-title">Launch</p><div class="files-grid">
-<span><svg><use href="#folder"/></svg>Photos</span><span><svg><use href="#folder"/></svg>Drafts</span><span><svg><use href="#picture"/></svg>Poster.png</span>
-<span><svg><use href="#sheet"/></svg>Budget</span><span data-mark="70 40"><svg><use href="#sheet"/></svg><b>Plan.pdf</b></span><span><svg><use href="#picture"/></svg>Map.png</span></div></div>
-</div>
-</div>
-
-<div class="scene" data-scene="Chrome" data-say="Use this chart style">
-<div class="menu-bar"><b>Chrome</b><span>File</span><span>Edit</span><span>View</span><span>Tab</span><em><svg class="feather"><use href="#feather"/></svg><svg><use href="#status"/></svg>Thu 9:41</em></div>
-<div class="app browser" data-window>
-<div class="tabs"><div class="lights"><i></i><i></i><i></i></div><span class="tab is-on">Rain this week<s></s></span><span class="tab">Harbour Café<s></s></span><svg class="plus" viewBox="0 0 12 12"><path d="M6 1.5v9M1.5 6h9"/></svg></div>
-<div class="address"><svg viewBox="0 0 72 16"><path d="M13 8H4M8 4L4 8l4 4M29 8h9M34 4l4 4-4 4M62.5 5.5A5 5 0 1 0 63.5 10M63 2.5v3.5h-3.5"/></svg><span>weather.example/week</span><i class="person"></i><i class="more"></i></div>
-<div class="site">
-<div class="site-head"><b>Daily Weather</b><span>Today</span><span>Week</span><span>Maps</span></div>
-<div class="site-body"><div><p class="site-title">Rain this week</p><p class="site-text">Thursday was the wettest day.</p>
-<div class="chart"><span>Mon</span><span>Tue</span><span>Wed</span><span class="is-marked" data-mark="70 32">Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div></div>
-<div class="site-side"><p>14°</p><span>Light rain</span><i></i><i></i><i></i></div></div>
-</div></div>
-</div>
-
-<div class="scene" data-scene="Figma" data-say="Make this button bigger">
-<div class="menu-bar"><b>Figma</b><span>File</span><span>Edit</span><span>View</span><span>Object</span><em><svg class="feather"><use href="#feather"/></svg><svg><use href="#status"/></svg>Thu 9:41</em></div>
-<div class="app design" data-window>
-<div class="tabs"><div class="lights"><i></i><i></i><i></i></div><span class="tab is-on">Booking app<s></s></span><svg class="plus" viewBox="0 0 12 12"><path d="M6 1.5v9M1.5 6h9"/></svg></div>
-<div class="design-body">
-<div class="panel layers"><p>Booking app</p><small>Pages</small><span>Screens</span><small>Layers</small><span># Home</span><span class="is-in">T Name</span><span class="is-in">T Hours</span><span class="is-in is-on">▢ Button</span><span class="is-in">▢ Photo</span><span># Details</span></div>
-<div class="canvas">
-<div class="board"><small>Home</small><div class="board-photo"><svg viewBox="0 0 100 60" preserveAspectRatio="none"><path fill="#8fb3c8" d="M0 38c24-14 46-9 62-3s26 1 38-3v28H0z"/><path fill="#4f7c97" d="M0 48h100v12H0z"/></svg></div><b>Harbour Café</b><span>Open until three</span><i></i><i></i><em data-mark="78 55">Book<u>44 × 18</u></em></div>
-<div class="board is-second"><small>Details</small><b>Your table</b><i></i><i></i><i></i><div class="board-map"></div><i></i><i></i></div>
-<div class="tools"><svg viewBox="0 0 120 20"><rect x="1" y="1" width="18" height="18" rx="4" fill="#0d7fe8"/><path class="on" d="M6.5 5.5l8 3-3.5 1.5-1.5 3.5z"/><path d="M27 7h10M27 13h10M29 5v10M35 5v10M47 5h10v10H47zM68 14.5l1-3.5 6-6 2.5 2.5-6 6zM87 6V5h10v1M92 5v10M108 6h8v6h-5l-3 2.5z"/></svg></div>
-</div>
-<div class="panel props"><div class="props-top"><i></i><u>Share</u></div><p>Design</p><small>Position</small><div><span>X 24</span><span>Y 212</span></div><small>Size</small><div><span>W 44</span><span>H 18</span></div><small>Fill</small><div><span class="fill">FF9F43</span></div><small>Corners</small><div><span>9</span></div></div>
-</div></div>
-</div>
-
-</div>
-<button class="target" data-part="target" type="button" aria-label="Pin a comment on the sample screen" aria-describedby="demo-keys"></button>
-<p class="visually-hidden" id="demo-keys">Move the pointer with the arrow keys, press Return to pin, and Escape to cancel. Nothing is stored.</p>
-<div class="ink-anchor">
-<span class="coach" data-part="coach" aria-hidden="true"><span class="for-mouse">Click anything</span><span class="for-touch">Tap anything</span></span>
-<form class="ink" data-part="ink" data-state="pointer" novalidate>
-<svg class="ink-plus" viewBox="0 0 10 10" aria-hidden="true"><path d="M0 5H10M5 0V10"/></svg>
-<svg class="ink-tick" viewBox="0 0 13 9" aria-hidden="true"><path pathLength="1" d="M0 4.5L4.5 9L13 0"/></svg>
-<div class="ink-body" data-part="body" inert>
-<textarea data-part="text" aria-label="Your comment" placeholder="Add a comment" maxlength="120" rows="2" enterkeyhint="done" autocomplete="off"></textarea>
-<div class="ink-foot"><span data-part="app">Finder</span>
-<button class="ink-send" type="submit" aria-label="Save comment"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 11V1.5M1.8 5.7L6 1.5L10.2 5.7"/></svg></button></div>
-</div>
-</form>
-</div>
-</div>
-<i class="mac-notch"></i>
-</div></div>
-<div class="mac-base"></div>
-</div>
-<div class="demo-foot">
-<div class="shelf">
-<p class="shelf-hint"><span class="keys"><kbd>Control</kbd><kbd>Option</kbd><kbd>N</kbd></span> works in every app.</p>
-<div class="note-row" data-part="row"><div class="thumb" data-part="thumb" aria-hidden="true"></div><div><p class="note-title" data-part="comment"></p><p class="note-detail"><span data-part="where"></span>, just now</p></div></div>
-</div>
-<div class="demo-controls">
-<button class="tour-toggle" type="button" data-part="toggle" aria-label="Pause"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="for-pause" d="M3.5 2v8M8.5 2v8"/><path class="for-play" d="M3.5 1.8v8.4L10 6z"/></svg></button>
-</div>
-</div>
-<p class="visually-hidden" role="status" data-part="status"></p>
-</div>
-
 </section>
 
 
